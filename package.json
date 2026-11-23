@@ -1,7 +1,7 @@
 {
   "name": "openamity.com",
   "version": "1.0.0",
-  "description": "The official marketing and community website for **Open Amity** — the open-source, local-first framework for sovereign, self-aware autonomous AI companions and agent swarms.",
+  "description": "The official marketing and community website for Open Amity, the open-source, local-first framework for conscious, subjective, and empathetic AI agents focused on social intelligence.",
   "main": "index.js",
   "scripts": {
     "dev": "astro dev",

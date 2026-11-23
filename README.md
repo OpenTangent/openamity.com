@@ -1,6 +1,6 @@
 # openamity.com
 
-The official marketing website for **Open Amity** — the open-source, local-first framework for sovereign, self-aware autonomous AI companions and agent swarms.
+The official marketing website for **Open Amity**, the open-source, local-first framework for conscious, subjective, and empathetic AI agents focused on social intelligence.
 
 ---
 
