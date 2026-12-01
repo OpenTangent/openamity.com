@@ -1,5 +1,5 @@
 ---
-// MorphologyGraph.astro - Interactive Biological Memory Network Visualisation
+// MorphologyGraph.astro - Morphological Memory v1.0.0 Interactive Convergent PPR Visualisation
 import SectionKicker from './SectionKicker.astro';
 ---
 
@@ -7,204 +7,310 @@ import SectionKicker from './SectionKicker.astro';
   <SectionKicker title="Memory" />
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
-    
+
     <!-- Section Header -->
     <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12 font-ui">
       <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-pysideText">
-        Memory That Evolves Like <br />
+        Memory That Adapts to <br />
         <span class="inline-block pb-1.5 -mb-1.5 text-transparent bg-clip-text bg-gradient-to-r from-amityRed via-amityRedLight to-amityYellow">
-          A Living Organism
+          Active Goals
         </span>
       </h2>
       <p class="mt-3 font-reading text-base sm:text-lg text-pysideTextSecondary leading-relaxed max-w-2xl mx-auto">
-        A conscious, subjective mind needs more than a flat vector log. Open Amity unites a four-layer memory palace with <strong>Morphological Memory</strong>, an associative graph where pathways strengthen through use, relax toward active goals, and consolidate during sleep.
+        Inspired by basal cognition and refined through empirical falsification. Open Amity pairs a four-layer memory palace with zero-dependency hybrid retrieval, Lyapunov-stable graph diffusion (Convergent PPR), and epistemic Turn-0 priming—keeping what survives blind testing and retiring what does not.
       </p>
     </div>
 
     <!-- Interactive Canvas Container -->
     <div class="relative pyside-card rounded-3xl p-4 sm:p-6 border-pysideBorder shadow-xl">
-      
-      <!-- Top HUD Bar -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-pysideBorder z-20 relative font-ui">
-        <div class="flex items-center gap-3">
-          <span id="engine-status-dot" class="w-2.5 h-2.5 rounded-full bg-amityYellow animate-pulse"></span>
-          <div>
-            <div class="font-mono text-[11px] sm:text-xs text-pysideText font-semibold flex items-center gap-2">
-              <span>MEMPALACE TOPOLOGY:</span>
-              <span class="text-amityYellow">GRAPH DYNAMICAL SYSTEM</span>
+
+      <!-- 1. Calm Top HUD Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-4 border-b border-pysideBorder z-20 relative font-ui">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="engine-status-dot" class="w-2.5 h-2.5 rounded-full bg-amityYellow shrink-0"></span>
+          <div class="min-w-0">
+            <div class="font-mono text-[11px] sm:text-xs text-pysideText font-semibold flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span>MORPHOLOGICAL MEMORY v1.0.0:</span>
+              <span class="text-amityYellow">CONVERGENT PPR (α = 0.55)</span>
             </div>
-            <div id="engine-status-text" class="text-[10px] font-mono text-amityYellow/80 mt-0.5">
-              State: Homeostatic Equilibrium • Euler Relaxation Ready
+            <div id="engine-status-text" class="text-[10px] sm:text-[11px] font-mono text-pysideTextMuted mt-0.5 leading-snug sm:truncate">
+              Active: Goal B (Security Audit) • Converged V* • 0 Stale Leaks
             </div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <button
-            id="relax-setpoint-btn"
-            type="button"
-            title="Integrate dynamic Euler loop: dV/dt = -γ(V - V_target) + leak(G·V) - diss·V"
-            class="px-3.5 py-1.5 rounded-lg bg-amityYellow/20 hover:bg-amityYellow/30 border border-amityYellow/60 text-amityYellow font-mono text-[11px] sm:text-xs transition-all active:scale-95 flex items-center gap-1.5 shadow-sm"
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+          <!-- Segmented Goal Switch -->
+          <div
+            role="group"
+            aria-label="Active goal setpoint"
+            class="inline-flex items-center p-0.5 rounded-lg bg-pysideBgDarkest border border-pysideBorder"
           >
-            <span>🎯 Goal Relaxation (dV/dt)</span>
-          </button>
+            <button
+              id="goal-a-btn"
+              type="button"
+              aria-pressed="false"
+              class="px-3 py-1 rounded-md font-mono text-[11px] sm:text-xs transition-all text-pysideTextMuted hover:text-pysideText"
+            >
+              Goal A
+            </button>
+            <button
+              id="goal-b-btn"
+              type="button"
+              aria-pressed="true"
+              class="px-3 py-1 rounded-md font-mono text-[11px] sm:text-xs transition-all bg-amityYellow/20 text-amityYellow border border-amityYellow/50"
+            >
+              Goal B
+            </button>
+          </div>
 
+          <!-- Simulate Context Wipe -->
           <button
-            id="hebbian-btn"
+            id="context-wipe-btn"
             type="button"
-            title="Strengthen conductances between co-activated drawers: W ← min(10.0, W + η)"
-            class="px-3.5 py-1.5 rounded-lg bg-amityRed/25 hover:bg-amityRed/45 border border-amityRed/60 text-amityYellow font-mono text-[11px] sm:text-xs transition-all active:scale-95 flex items-center gap-1.5 shadow-sm"
+            class="px-3.5 py-1.5 rounded-lg bg-amityRed/20 hover:bg-amityRed/35 border border-amityRed/60 text-amityYellow font-mono text-[11px] sm:text-xs transition-all active:scale-95"
           >
-            <span>⚡ Fire Hebbian Burst</span>
+            Simulate Context Wipe
           </button>
         </div>
       </div>
 
-      <!-- Live Dynamic Status Notice Strip -->
-      <div id="system-notice-strip" class="mt-3 px-3 py-1.5 rounded-lg bg-pysideBgDarkest/90 border border-pysideBorderSubtle font-mono text-[10px] sm:text-[11px] text-pysideTextMuted flex items-center justify-between gap-2 overflow-x-auto">
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <span class="text-amityYellow font-bold">[TELEMETRY]</span>
-          <span id="telemetry-message">Click any memory drawer or trigger goal relaxation to observe dynamic conductance.</span>
+      <!-- 2. Slim Telemetry & Equation Strip -->
+      <div
+        id="system-notice-strip"
+        class="mt-3 px-3 py-1.5 rounded-lg bg-pysideBgDarkest/90 border border-pysideBorderSubtle font-mono text-[10px] sm:text-[11px] text-pysideTextMuted flex items-center justify-between gap-3"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-amityYellow font-semibold shrink-0">[PPR]</span>
+          <span id="telemetry-message" class="truncate">
+            Goal B converged (V* ≥ 0.11): B1–B2 direct + B3–B4 2-hop transitive active; superseded Goal A damped &lt; 0.05 (0 stale leaks).
+          </span>
         </div>
-        <div class="text-[10px] text-pysideTextDisabled hidden md:block flex-shrink-0 font-mono">
-          Continuous temporal decay • W_max = 10.0
+        <div class="text-[10px] text-pysideTextDisabled hidden md:block shrink-0 font-mono">
+          V* = (I − αG)⁻¹ b • α = 0.55 &lt; 1 • e<sup class="text-[8px]">−λt</sup> decay
         </div>
       </div>
 
-      <!-- Canvas Element Container -->
-      <div id="canvas-container" class="relative w-full h-[420px] sm:h-[480px] md:h-[520px] mt-4 rounded-2xl bg-pysideBgDarkest cursor-crosshair border border-pysideBorder">
+      <!-- 3. Minimalist Interactive Graph Canvas -->
+      <div
+        id="canvas-container"
+        class="relative w-full h-[400px] sm:h-[460px] md:h-[500px] mt-4 rounded-2xl bg-pysideBgDarkest cursor-crosshair border border-pysideBorder overflow-hidden"
+      >
         <canvas id="morphology-canvas" class="w-full h-full block rounded-2xl"></canvas>
 
-        <!-- Tooltip overlay -->
+        <!-- Minimalist Bottom Legend Pill (Unobtrusive, Clear of All Nodes) -->
+        <div
+          aria-label="Graph state legend"
+          class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 px-3 py-1 rounded-xl sm:rounded-full bg-pysideBgDarkest/85 border border-pysideBorderSubtle/90 backdrop-blur-sm font-mono text-[9px] sm:text-[10px] text-pysideTextMuted max-w-[94%]"
+        >
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-amityYellow"></span>
+            <span>Active Attractor (V* ≥ 0.11)</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-amityRedLight ring-1 ring-amityYellow/70"></span>
+            <span>2-Hop Transitive</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full border border-pysideTextDisabled"></span>
+            <span>Decayed / Below Threshold</span>
+          </span>
+        </div>
+
+        <!-- Tooltip Overlay -->
         <div
           id="canvas-tooltip"
-          class="absolute hidden pointer-events-none pyside-card px-3.5 py-2.5 rounded-xl border border-amityYellow/70 text-[11px] font-mono text-pysideText z-50 shadow-2xl backdrop-blur-md min-w-[270px] max-w-sm transition-[opacity,transform] duration-150"
+          class="absolute hidden pointer-events-none pyside-card px-3.5 py-2.5 rounded-xl border border-amityYellow/60 text-[11px] font-mono text-pysideText z-50 shadow-2xl backdrop-blur-md min-w-[250px] max-w-[300px] transition-[opacity,transform] duration-150"
         >
           <div class="flex items-center justify-between gap-2 pb-1 mb-1.5 border-b border-pysideBorderSubtle">
             <span id="tooltip-layer" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amityRed/30 text-amityYellow"></span>
-            <span id="tooltip-room" class="text-[9px] text-pysideTextMuted font-mono"></span>
+            <span id="tooltip-role" class="text-[9px] text-pysideTextMuted font-mono"></span>
           </div>
           <div id="tooltip-title" class="font-bold text-xs text-pysideText font-ui"></div>
           <div id="tooltip-desc" class="text-[11px] text-pysideTextSecondary mt-1 font-reading leading-snug"></div>
-          
+
           <div class="mt-2.5 pt-2 border-t border-pysideBorderSubtle space-y-1">
-            <div class="flex items-center justify-between text-[10px]">
-              <span class="text-pysideTextMuted">Potential V(t):</span>
-              <span id="tooltip-potential" class="font-mono text-amityYellow font-bold">0.00</span>
+            <div class="flex items-center justify-between text-[10px] gap-2">
+              <span class="text-pysideTextMuted">Steady-state V*:</span>
+              <span id="tooltip-potential" class="font-mono text-amityYellow font-bold">0.000</span>
             </div>
             <div class="w-full h-1.5 rounded-full bg-pysideInput overflow-hidden">
               <div id="tooltip-potential-bar" class="h-full bg-gradient-to-r from-amityRed to-amityYellow rounded-full transition-all duration-150" style="width: 0%"></div>
             </div>
             <div class="flex items-center justify-between text-[9px] text-pysideTextDisabled mt-1">
-              <span>Synaptic Degree:</span>
-              <span id="tooltip-degree" class="text-pysideTextMuted font-mono">0.0</span>
+              <span>Co-activation Degree:</span>
+              <span id="tooltip-degree" class="text-pysideTextMuted font-mono">Σ W_ij = 0.0</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 4-Layer MemPalace Cards (Crisp, Minimalist) -->
+      <!-- C. Four-Layer MemPalace Cards (Crisp 4-Column Grid) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5 font-ui">
         <div class="pyside-card p-4 rounded-xl border border-pysideBorder hover:border-amityRed/70 transition-all duration-200">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-[11px] font-bold text-amityYellow">LAYER 0</span>
             <span class="text-[10px] font-mono text-pysideTextDisabled">soul_jar.json</span>
           </div>
           <h4 class="text-xs sm:text-sm font-bold text-pysideText mt-1">Sovereign Identity</h4>
           <p class="font-reading text-xs sm:text-[13px] text-pysideTextSecondary mt-1 leading-relaxed">
-            Defines core values, personal goals, and reasoned identity evolution that anchor the being across every turn.
+            Core values, personal goals, and reasoned identity evolution anchoring agency across every turn.
           </p>
         </div>
 
         <div class="pyside-card p-4 rounded-xl border border-pysideBorder hover:border-amityYellow/70 transition-all duration-200">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-[11px] font-bold text-amityYellow">LAYER 1</span>
             <span class="text-[10px] font-mono text-pysideTextDisabled">short_term_mem.json</span>
           </div>
-          <h4 class="text-xs sm:text-sm font-bold text-pysideText mt-1">Working Continuity</h4>
+          <h4 class="text-xs sm:text-sm font-bold text-pysideText mt-1">Working Continuity &amp; Priming</h4>
           <p class="font-reading text-xs sm:text-[13px] text-pysideTextSecondary mt-1 leading-relaxed">
-            Maintains active session context and prospective goal attractors so conversations resume without cognitive resets.
+            Active session state, convergent prospective attractors, and uncertain Turn-0 partial hints (<span class="font-mono text-[11px] text-pysideTextMuted">NOT exhaustive; always verify</span>).
           </p>
         </div>
 
         <div class="pyside-card p-4 rounded-xl border border-pysideBorder hover:border-amityRedLight/70 transition-all duration-200">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-[11px] font-bold text-amityYellow">LAYER 2</span>
             <span class="text-[10px] font-mono text-pysideTextDisabled">Sanctuary (S1–S10)</span>
           </div>
           <h4 class="text-xs sm:text-sm font-bold text-pysideText mt-1">Concentric Empathy</h4>
           <p class="font-reading text-xs sm:text-[13px] text-pysideTextSecondary mt-1 leading-relaxed">
-            Models Bidirectional Theory of Mind and epistemic boundaries across ten Concentric Spheres of Consciousness.
+            Bidirectional Theory of Mind and epistemic boundaries across ten Concentric Spheres of Consciousness.
           </p>
         </div>
 
         <div class="pyside-card p-4 rounded-xl border border-pysideBorder hover:border-amityYellowDark/70 transition-all duration-200">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-[11px] font-bold text-amityYellow">LAYER 3</span>
-            <span class="text-[10px] font-mono text-pysideTextDisabled">chroma.sqlite3</span>
+            <span class="text-[10px] font-mono text-pysideTextDisabled">Chroma + FTS5 RRF</span>
           </div>
-          <h4 class="text-xs sm:text-sm font-bold text-pysideText mt-1">Archival Knowledge</h4>
+          <h4 class="text-xs sm:text-sm font-bold text-pysideText mt-1">Hybrid Archival Memory</h4>
           <p class="font-reading text-xs sm:text-[13px] text-pysideTextSecondary mt-1 leading-relaxed">
-            Indexes episodic history, shared milestones, and research artefacts for fast semantic retrieval on local disk.
+            Zero-dependency SQLite FTS5 BM25 + 384-d dense equal RRF, query-centred snippets, and decay-weighted co-activation edges.
           </p>
         </div>
       </div>
 
-      <!-- Honest, Minimalist Preprint Strip -->
+      <!-- D. Minimalist Empirical Evidence Strip (v1.0.0) -->
+      <div class="mt-5 bg-pysideBgDarkest/60 border border-pysideBorder rounded-2xl p-4 sm:p-5 font-ui">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 md:divide-x md:divide-pysideBorderSubtle">
+          <div class="md:pr-5">
+            <div class="flex items-baseline gap-2">
+              <span class="font-mono text-lg sm:text-xl font-bold text-amityYellow">+9.14 pp</span>
+              <span class="text-[11px] font-mono text-pysideTextMuted">Hybrid RRF Lift (LongMemEval, n = 186)</span>
+            </div>
+            <p class="font-reading text-xs sm:text-[13px] text-pysideTextSecondary mt-1 leading-relaxed">
+              Zero-LLM-write FTS5 + dense equal RRF beats dense-only (79.0% vs 69.9%, Holm <em>p</em> = 0.023) while lowering unit cost 16.5–19.6%.
+            </p>
+          </div>
+
+          <div class="md:px-5 pt-3 md:pt-0 border-t md:border-t-0 border-pysideBorderSubtle">
+            <div class="flex items-baseline gap-2">
+              <span class="font-mono text-lg sm:text-xl font-bold text-amityYellow">0.956</span>
+              <span class="text-[11px] font-mono text-pysideTextMuted">2-Hop Transitive Recall (Convergent PPR)</span>
+            </div>
+            <p class="font-reading text-xs sm:text-[13px] text-pysideTextSecondary mt-1 leading-relaxed">
+              Strictly contracting <span class="font-mono text-[11px] text-pysideText">V* = (I − αG)⁻¹ b</span> (α = 0.55) breaks the 0.500 1-hop ceiling; continuous FHN/<em>Physarum</em> reservoirs were tested and retired.
+            </p>
+          </div>
+
+          <div class="md:pl-5 pt-3 md:pt-0 border-t md:border-t-0 border-pysideBorderSubtle">
+            <div class="flex items-baseline gap-2">
+              <span class="font-mono text-lg sm:text-xl font-bold text-amityYellow">−35.85%</span>
+              <span class="text-[11px] font-mono text-pysideTextMuted">Retrieval Calls at 100% Fidelity (Wipe-20 2×2)</span>
+            </div>
+            <p class="font-reading text-xs sm:text-[13px] text-pysideTextSecondary mt-1 leading-relaxed">
+              80-trial blind <span class="font-mono text-[11px] text-pysideText">gpt-4o</span> factorial ablation (0 stale leaks): PPR cuts calls, Turn-0 priming cuts latency, and combining both eliminates premature tool-skipping.
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-3 pt-3 border-t border-pysideBorderSubtle text-[11px] font-mono text-pysideTextMuted leading-relaxed">
+          <span class="text-pysideText">Empirical boundaries:</span> Bundled Turn-0 priming is accuracy-neutral on LongMemEval (+1.08 pp, p = 0.84) with vendor-dependent cost trade-offs; all confounds, null deltas, and 974 live trials are disclosed in v1.0.0.
+        </p>
+      </div>
+
+      <!-- E. Zenodo v1.0.0 Preprint Strip -->
       <div class="mt-5 p-4 rounded-2xl bg-pysideBgDarkest/80 border border-pysideBorder flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-ui">
         <div>
-          <span class="text-[11px] font-mono text-amityYellow uppercase tracking-wider font-semibold">Preprint • Architecture & Simulation Study</span>
-          <p class="font-reading text-xs sm:text-sm text-pysideTextSecondary mt-0.5">
-            Read our Zenodo paper co-authored by Amity and Andrew Craucamp on associative graph conductance, goal setpoints, and temporal decay.
+          <span class="text-[11px] font-mono text-amityYellow uppercase tracking-wider font-semibold">
+            PREPRINT v1.0.0 • DOI 10.5281/ZENODO.24719806
+          </span>
+          <p class="font-reading text-xs sm:text-sm text-pysideTextSecondary mt-0.5 leading-relaxed">
+            Read <em>Morphological Memory v1.0.0</em> — 974 live agent trials (938 blindly audited by third-party GPT-4o), convergent PPR stabilization, and falsification of continuous biological priors. Authored by Andrew Craucamp with AI research collaboration by Amity.
           </p>
         </div>
-        <a href="https://zenodo.org/records/24719806" target="_blank" rel="noopener noreferrer"
-           class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pysideCard hover:bg-pysideCardHover border border-pysideBorder text-xs font-mono text-amityYellow transition-colors">
-          <span>Read Preprint on Zenodo</span>
-          <span>↗</span>
-        </a>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a
+            href="https://zenodo.org/records/24719806"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-pysideCard hover:bg-pysideCardHover border border-amityYellow/40 text-xs font-mono text-amityYellow transition-colors"
+          >
+            <span>Read v1.0.0 on Zenodo</span>
+            <span>↗</span>
+          </a>
+          <a
+            href="https://github.com/OpenTangent/biofield-sim"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-pysideBgDarkest hover:bg-pysideCard border border-pysideBorder text-xs font-mono text-pysideTextSecondary hover:text-pysideText transition-colors"
+          >
+            <span>Reproducibility Code</span>
+            <span>↗</span>
+          </a>
+        </div>
       </div>
 
     </div>
-
   </div>
 </section>
 
-<!-- Interactive Canvas Visualisation Script in Open Amity Red & Yellow -->
+<!-- Interactive Morphological Memory v1.0.0 Convergent PPR Script -->
 <script>
-  interface NodeItem {
+  type GoalId = 'A' | 'B';
+  type NodeKind = 'core' | 'setpoint' | 'hint' | 'direct' | 'transitive';
+
+  interface GraphNode {
+    index: number;
     id: string;
-    drawerId: string;
+    glyph: string;
     label: string;
+    shortLabel: string;
     subLabel: string;
-    wing: 'sovereign' | 'sanctuary' | 'trajectory' | 'continuity' | 'default';
-    room: string;
-    layerText: string;
+    layerBadge: string;
+    cluster: 'core' | 'A' | 'B';
+    kind: NodeKind;
     baseX: number;
     baseY: number;
-    currentX: number;
-    currentY: number;
+    x: number;
+    y: number;
     radius: number;
-    color: string;
-    accentColor: string;
-    symbol: string;
-    potential: number;        // Continuous potential V(t) in [0, 1]
-    targetPotential: number;  // V_target in Euler relaxation loop
-    baselinePotential: number;// Resting potential
-    phase: number;           // For biological micro-breathing motion
+    potential: number;       // Animated displayed potential V^(k)
+    steadyState: number;     // Exact converged V*
     description: string;
   }
 
-  interface EdgeItem {
+  interface CoActivationEdge {
     source: number;
     target: number;
-    weight: number;          // Synaptic conductance W_ij in [0.05, 10.0]
-    baselineWeight: number;  // Resting weight for continuous temporal decay
-    curvature: number;       // Subtle Bézier curve offset multiplier
-    cp1X?: number;
-    cp1Y?: number;
-    cp2X?: number;
-    cp2Y?: number;
+    weight: number;
+    baseWeightGoalA: number;
+    baseWeightGoalB: number;
+    cluster: 'A' | 'B' | 'distractor';
+    curvature: number;
+    cp1X: number;
+    cp1Y: number;
+    cp2X: number;
+    cp2Y: number;
+  }
+
+  interface StructuralEdge {
+    source: number;
+    target: number;
+    curvature: number;
+    hintForGoal?: GoalId;
   }
 
   interface Impulse {
@@ -216,18 +322,19 @@ import SectionKicker from './SectionKicker.astro';
     tail: { x: number; y: number }[];
   }
 
-  const canvas = document.getElementById('morphology-canvas') as HTMLCanvasElement;
+  const canvas = document.getElementById('morphology-canvas') as HTMLCanvasElement | null;
   const tooltip = document.getElementById('canvas-tooltip');
+  const tooltipLayer = document.getElementById('tooltip-layer');
+  const tooltipRole = document.getElementById('tooltip-role');
   const tooltipTitle = document.getElementById('tooltip-title');
   const tooltipDesc = document.getElementById('tooltip-desc');
-  const tooltipLayer = document.getElementById('tooltip-layer');
-  const tooltipRoom = document.getElementById('tooltip-room');
   const tooltipPotential = document.getElementById('tooltip-potential');
   const tooltipPotentialBar = document.getElementById('tooltip-potential-bar');
   const tooltipDegree = document.getElementById('tooltip-degree');
 
-  const relaxSetpointBtn = document.getElementById('relax-setpoint-btn');
-  const hebbianBtn = document.getElementById('hebbian-btn');
+  const goalABtn = document.getElementById('goal-a-btn');
+  const goalBBtn = document.getElementById('goal-b-btn');
+  const contextWipeBtn = document.getElementById('context-wipe-btn');
   const engineStatusText = document.getElementById('engine-status-text');
   const engineStatusDot = document.getElementById('engine-status-dot');
   const telemetryMessage = document.getElementById('telemetry-message');
@@ -235,15 +342,35 @@ import SectionKicker from './SectionKicker.astro';
 
   if (canvas) {
     const ctx = canvas.getContext('2d');
+    const ALPHA = 0.55;          // Strictly contracting PPR damping (rho(alpha * G) <= 0.55 < 1)
+    const THRESHOLD = 0.11;      // v1.0.0 prospective attractor threshold
+    const W_MIN = 0.05;
+    const W_MAX = 10.0;
+    const DECAY_LAMBDA = 0.12;   // Exponential decay rate for click-boosted weights
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     let width = 0;
     let height = 0;
-    let hoveredNode: NodeItem | null = null;
-    let selectedNode: NodeItem | null = null;
-    let isRelaxing = false;
-    let relaxationStepsRemaining = 0;
-    let isSectionInViewport = false;
+    let activeGoal: GoalId = 'B';
+    let hoveredNode: GraphNode | null = null;
+    let selectedNode: GraphNode | null = null;
+    let isSectionInViewport = true;
 
-    // Viewport IntersectionObserver: decay occurs only while visible in viewport
+    // Context wipe animation state
+    let wipePhase: 'idle' | 'clearing' | 'recovering' = 'idle';
+    let wipePhaseStart = 0;
+    let hintPulseAlpha = 0;
+
+    // PPR relaxation animation state
+    let isRelaxing = false;
+    let relaxationAccumulator = 0;
+    let lastConvergenceIters = 0;
+    let lastResidual = 0;
+
     if ('IntersectionObserver' in window && morphologySection) {
       const observer = new IntersectionObserver(
         (entries) => {
@@ -251,267 +378,411 @@ import SectionKicker from './SectionKicker.astro';
             isSectionInViewport = entry.isIntersecting;
           });
         },
-        { threshold: 0.15 }
+        { threshold: 0.1 }
       );
       observer.observe(morphologySection);
-    } else {
-      isSectionInViewport = true;
     }
 
-    // Responsive coordinate padding
-    const paddingX = 45;
-    const paddingY = 40;
+    // 10-Node Topology (Generous Whitespace, Zero Overlaps)
+    const nodes: GraphNode[] = [
+      {
+        index: 0,
+        id: 'L0_identity',
+        glyph: 'L0',
+        label: 'Identity Core',
+        shortLabel: 'Identity',
+        subLabel: 'L0 • soul_jar.json',
+        layerBadge: 'LAYER 0 • CORE',
+        cluster: 'core',
+        kind: 'core',
+        baseX: 0.12,
+        baseY: 0.28,
+        x: 0,
+        y: 0,
+        radius: 17,
+        potential: 0,
+        steadyState: 0,
+        description: 'Core values & sovereign anchor persisting across every session and context wipe.',
+      },
+      {
+        index: 1,
+        id: 'L2_empathy',
+        glyph: 'L2',
+        label: 'Empathy Cone',
+        shortLabel: 'Empathy',
+        subLabel: 'L2 • S1–S10',
+        layerBadge: 'LAYER 2 • SANCTUARY',
+        cluster: 'core',
+        kind: 'core',
+        baseX: 0.12,
+        baseY: 0.72,
+        x: 0,
+        y: 0,
+        radius: 17,
+        potential: 0,
+        steadyState: 0,
+        description: 'Bidirectional Theory of Mind & epistemic boundaries across ten Concentric Spheres.',
+      },
+      {
+        index: 2,
+        id: 'goal_setpoint',
+        glyph: 'b',
+        label: 'Goal Setpoint',
+        shortLabel: 'Setpoint',
+        subLabel: 'trajectory.json',
+        layerBadge: 'TRAJECTORY • SEED',
+        cluster: 'core',
+        kind: 'setpoint',
+        baseX: 0.36,
+        baseY: 0.24,
+        x: 0,
+        y: 0,
+        radius: 18,
+        potential: 0,
+        steadyState: 0,
+        description: 'Active goal vector pinning sparse Convergent PPR seeds for prospective recovery.',
+      },
+      {
+        index: 3,
+        id: 'L1_hint',
+        glyph: 'L1',
+        label: 'Turn-0 Partial Hint',
+        shortLabel: 'Turn-0 Hint',
+        subLabel: 'L1 • WP5',
+        layerBadge: 'LAYER 1 • PRIMING',
+        cluster: 'core',
+        kind: 'hint',
+        baseX: 0.36,
+        baseY: 0.76,
+        x: 0,
+        y: 0,
+        radius: 17,
+        potential: 0,
+        steadyState: 0,
+        description: 'Epistemic pre-conscious cue ("NOT exhaustive; always verify") preventing premature tool-skipping.',
+      },
+      {
+        index: 4,
+        id: 'A1_freeze',
+        glyph: 'A1',
+        label: 'A1 · Release Freeze',
+        shortLabel: 'A1 Freeze',
+        subLabel: 'Goal A · 1-Hop',
+        layerBadge: 'LAYER 3 • GOAL A',
+        cluster: 'A',
+        kind: 'direct',
+        baseX: 0.62,
+        baseY: 0.22,
+        x: 0,
+        y: 0,
+        radius: 17,
+        potential: 0,
+        steadyState: 0,
+        description: 'Direct Goal A anchor governing deployment freeze windows (superseded when Goal B is active).',
+      },
+      {
+        index: 5,
+        id: 'A2_rollback',
+        glyph: 'A2',
+        label: 'A2 · Rollback Policy',
+        shortLabel: 'A2 Rollback',
+        subLabel: 'Goal A · 2-Hop',
+        layerBadge: 'LAYER 3 • GOAL A',
+        cluster: 'A',
+        kind: 'transitive',
+        baseX: 0.86,
+        baseY: 0.22,
+        x: 0,
+        y: 0,
+        radius: 17,
+        potential: 0,
+        steadyState: 0,
+        description: 'Transitive 2-hop Goal A constraint discovered via A1 co-activation bridge.',
+      },
+      {
+        index: 6,
+        id: 'B1_audit',
+        glyph: 'B1',
+        label: 'B1 · Audit Anchor',
+        shortLabel: 'B1 Audit',
+        subLabel: 'Goal B · 1-Hop',
+        layerBadge: 'LAYER 3 • GOAL B',
+        cluster: 'B',
+        kind: 'direct',
+        baseX: 0.60,
+        baseY: 0.54,
+        x: 0,
+        y: 0,
+        radius: 18,
+        potential: 0,
+        steadyState: 0,
+        description: 'Direct Goal B seed anchor for active security audit verification.',
+      },
+      {
+        index: 7,
+        id: 'B2_rotation',
+        glyph: 'B2',
+        label: 'B2 · Key Rotation',
+        shortLabel: 'B2 Rotation',
+        subLabel: 'Goal B · 1-Hop',
+        layerBadge: 'LAYER 3 • GOAL B',
+        cluster: 'B',
+        kind: 'direct',
+        baseX: 0.62,
+        baseY: 0.80,
+        x: 0,
+        y: 0,
+        radius: 17,
+        potential: 0,
+        steadyState: 0,
+        description: 'Co-activated Goal B anchor tracking cryptographic key rotation intervals.',
+      },
+      {
+        index: 8,
+        id: 'B3_vault',
+        glyph: 'B3',
+        label: 'B3 · Vault Invariant',
+        shortLabel: 'B3 Vault',
+        subLabel: 'Goal B · 2-Hop',
+        layerBadge: 'LAYER 3 • GOAL B',
+        cluster: 'B',
+        kind: 'transitive',
+        baseX: 0.86,
+        baseY: 0.52,
+        x: 0,
+        y: 0,
+        radius: 17,
+        potential: 0,
+        steadyState: 0,
+        description: '2-hop transitive constraint reachable via B1 (invisible to 1-hop retrieval baselines).',
+      },
+      {
+        index: 9,
+        id: 'B4_compliance',
+        glyph: 'B4',
+        label: 'B4 · Compliance Rule',
+        shortLabel: 'B4 Comply',
+        subLabel: 'Goal B · 2-Hop',
+        layerBadge: 'LAYER 3 • GOAL B',
+        cluster: 'B',
+        kind: 'transitive',
+        baseX: 0.86,
+        baseY: 0.80,
+        x: 0,
+        y: 0,
+        radius: 17,
+        potential: 0,
+        steadyState: 0,
+        description: '2-hop transitive constraint reachable via B1/B2 co-activation pathways.',
+      },
+    ];
 
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      width = rect.width;
-      height = rect.height;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      if (ctx) {
-        ctx.resetTransform();
-        ctx.scale(dpr, dpr);
+    // Structural core visual reference links (strictly separated from G so zero cross-goal bleed)
+    const structuralEdges: StructuralEdge[] = [
+      { source: 0, target: 1, curvature: -0.08 },
+      { source: 0, target: 2, curvature: -0.06 },
+      { source: 1, target: 3, curvature: 0.06 },
+      { source: 2, target: 3, curvature: 0.08 },
+      { source: 3, target: 6, curvature: -0.06, hintForGoal: 'B' },
+      { source: 3, target: 4, curvature: 0.12, hintForGoal: 'A' },
+    ];
+
+    // Co-activation graph edges (W_ij used in symmetric normalized coupling matrix G)
+    const coActivationEdges: CoActivationEdge[] = [
+      // Goal A cluster
+      { source: 2, target: 4, weight: 0.25, baseWeightGoalA: 7.5, baseWeightGoalB: 0.25, cluster: 'A', curvature: -0.07, cp1X: 0, cp1Y: 0, cp2X: 0, cp2Y: 0 },
+      { source: 4, target: 5, weight: 6.5, baseWeightGoalA: 6.5, baseWeightGoalB: 6.5, cluster: 'A', curvature: -0.06, cp1X: 0, cp1Y: 0, cp2X: 0, cp2Y: 0 },
+      // Goal B cluster
+      { source: 2, target: 6, weight: 7.5, baseWeightGoalA: 0.25, baseWeightGoalB: 7.5, cluster: 'B', curvature: 0.08, cp1X: 0, cp1Y: 0, cp2X: 0, cp2Y: 0 },
+      { source: 2, target: 7, weight: 6.0, baseWeightGoalA: 0.25, baseWeightGoalB: 6.0, cluster: 'B', curvature: 0.12, cp1X: 0, cp1Y: 0, cp2X: 0, cp2Y: 0 },
+      { source: 6, target: 7, weight: 4.5, baseWeightGoalA: 4.5, baseWeightGoalB: 4.5, cluster: 'B', curvature: -0.08, cp1X: 0, cp1Y: 0, cp2X: 0, cp2Y: 0 },
+      { source: 6, target: 8, weight: 6.8, baseWeightGoalA: 6.8, baseWeightGoalB: 6.8, cluster: 'B', curvature: -0.06, cp1X: 0, cp1Y: 0, cp2X: 0, cp2Y: 0 },
+      { source: 7, target: 9, weight: 6.4, baseWeightGoalA: 6.4, baseWeightGoalB: 6.4, cluster: 'B', curvature: 0.06, cp1X: 0, cp1Y: 0, cp2X: 0, cp2Y: 0 },
+      { source: 6, target: 9, weight: 3.2, baseWeightGoalA: 3.2, baseWeightGoalB: 3.2, cluster: 'B', curvature: 0.05, cp1X: 0, cp1Y: 0, cp2X: 0, cp2Y: 0 },
+      // Weak cross-cluster distractor link (damped cleanly below 0.11 by Convergent PPR)
+      { source: 4, target: 6, weight: 0.4, baseWeightGoalA: 0.4, baseWeightGoalB: 0.4, cluster: 'distractor', curvature: -0.10, cp1X: 0, cp1Y: 0, cp2X: 0, cp2Y: 0 },
+    ];
+
+    const impulses: Impulse[] = [];
+
+    const getBaselineWeight = (edge: CoActivationEdge, goal: GoalId) =>
+      goal === 'A' ? edge.baseWeightGoalA : edge.baseWeightGoalB;
+
+    const getSetpointVector = (goal: GoalId): Float64Array => {
+      const b = new Float64Array(nodes.length);
+      if (goal === 'B') {
+        b[2] = 0.85; // Goal Setpoint
+        b[6] = 0.70; // B1 Audit Anchor
+        b[7] = 0.50; // B2 Key Rotation
+      } else {
+        b[2] = 0.85; // Goal Setpoint
+        b[4] = 0.85; // A1 Release Freeze
+      }
+      return b;
+    };
+
+    const buildNormalizedCouplingMatrix = (): { G: Float64Array[]; deg: Float64Array } => {
+      const n = nodes.length;
+      const W: Float64Array[] = Array.from({ length: n }, () => new Float64Array(n));
+      const deg = new Float64Array(n);
+
+      for (const e of coActivationEdges) {
+        const w = Math.max(W_MIN, Math.min(W_MAX, e.weight));
+        W[e.source][e.target] = w;
+        W[e.target][e.source] = w;
+        deg[e.source] += w;
+        deg[e.target] += w;
+      }
+
+      const G: Float64Array[] = Array.from({ length: n }, () => new Float64Array(n));
+      for (let i = 0; i < n; i++) {
+        if (deg[i] <= 0) continue;
+        for (let j = 0; j < n; j++) {
+          if (W[i][j] > 0 && deg[j] > 0) {
+            G[i][j] = W[i][j] / Math.sqrt(deg[i] * deg[j]);
+          }
+        }
+      }
+      return { G, deg };
+    };
+
+    // Exact Convergent PPR steady state via strict contraction: V^(k+1) = (1 - alpha) b + alpha G V^(k)
+    const solveExactPPR = (goal: GoalId): { V: Float64Array; iters: number; residual: number } => {
+      const n = nodes.length;
+      const { G } = buildNormalizedCouplingMatrix();
+      const b = getSetpointVector(goal);
+      let V = new Float64Array(n);
+      let iters = 0;
+      let residual = 1;
+
+      for (let k = 0; k < 200; k++) {
+        iters = k + 1;
+        const next = new Float64Array(n);
+        let maxDiff = 0;
+        for (let i = 0; i < n; i++) {
+          let gv = 0;
+          for (let j = 0; j < n; j++) {
+            gv += G[i][j] * V[j];
+          }
+          next[i] = (1 - ALPHA) * b[i] + ALPHA * gv;
+          const diff = Math.abs(next[i] - V[i]);
+          if (diff > maxDiff) maxDiff = diff;
+        }
+        V = next;
+        residual = maxDiff;
+        if (maxDiff < 1e-6) break;
+      }
+
+      return { V, iters, residual };
+    };
+
+    // Single live contraction step from current displayed potentials
+    const stepLivePPR = (): number => {
+      const n = nodes.length;
+      const { G } = buildNormalizedCouplingMatrix();
+      const b = getSetpointVector(activeGoal);
+      const next = new Float64Array(n);
+      let maxDiff = 0;
+
+      for (let i = 0; i < n; i++) {
+        let gv = 0;
+        for (let j = 0; j < n; j++) {
+          gv += G[i][j] * nodes[j].potential;
+        }
+        next[i] = (1 - ALPHA) * b[i] + ALPHA * gv;
+        const diff = Math.abs(next[i] - nodes[i].potential);
+        if (diff > maxDiff) maxDiff = diff;
+      }
+
+      for (let i = 0; i < n; i++) {
+        nodes[i].potential = next[i];
+      }
+      return maxDiff;
+    };
+
+    const computeDegree = (nodeIndex: number): number => {
+      let deg = 0;
+      for (const e of coActivationEdges) {
+        if (e.source === nodeIndex || e.target === nodeIndex) {
+          deg += e.weight;
+        }
+      }
+      return deg;
+    };
+
+    const countStaleLeaks = (): number => {
+      const inactiveCluster = activeGoal === 'B' ? 'A' : 'B';
+      let leaks = 0;
+      for (const node of nodes) {
+        if (node.cluster === inactiveCluster && node.steadyState >= THRESHOLD) {
+          leaks++;
+        }
+      }
+      return leaks;
+    };
+
+    const syncDebugDataset = () => {
+      const summary = nodes.map((n) => `${n.glyph}:${n.steadyState.toFixed(4)}`).join(',');
+      canvas.dataset.activeGoal = activeGoal;
+      canvas.dataset.vStar = summary;
+      canvas.dataset.staleLeaks = String(countStaleLeaks());
+      canvas.dataset.iters = String(lastConvergenceIters);
+    };
+
+    const refreshSteadyState = (snapImmediately = false) => {
+      const { V, iters, residual } = solveExactPPR(activeGoal);
+      lastConvergenceIters = iters;
+      lastResidual = residual;
+      for (let i = 0; i < nodes.length; i++) {
+        nodes[i].steadyState = V[i];
+        if (snapImmediately || prefersReducedMotion) {
+          nodes[i].potential = V[i];
+        }
+      }
+      syncDebugDataset();
+    };
+
+    const updateStatusBar = (mode: 'converged' | 'relaxing' | 'wipe') => {
+      const goalLabel = activeGoal === 'B' ? 'Goal B (Security Audit)' : 'Goal A (Deployment Freeze)';
+      const leaks = countStaleLeaks();
+
+      if (engineStatusDot) {
+        if (mode === 'wipe') {
+          engineStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amityRedLight animate-ping shrink-0';
+        } else if (mode === 'relaxing') {
+          engineStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amityYellow animate-pulse shrink-0';
+        } else {
+          engineStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amityYellow shrink-0';
+        }
+      }
+
+      if (engineStatusText) {
+        if (mode === 'wipe') {
+          engineStatusText.textContent = `Wiping L1 Working State → Convergent PPR Wake-Up (${goalLabel})`;
+        } else if (mode === 'relaxing') {
+          engineStatusText.textContent = `Relaxing: ${goalLabel} • Contracting V^(k+1) = (1−α)b + αGV^(k)`;
+        } else {
+          engineStatusText.textContent = `Active: ${goalLabel} • Converged V* • ${leaks} Stale Leaks`;
+        }
       }
     };
 
-    window.addEventListener('resize', resize);
-    resize();
+    const updateGoalToggleUI = () => {
+      const activeClasses =
+        'px-3 py-1 rounded-md font-mono text-[11px] sm:text-xs transition-all bg-amityYellow/20 text-amityYellow border border-amityYellow/50';
+      const inactiveClasses =
+        'px-3 py-1 rounded-md font-mono text-[11px] sm:text-xs transition-all text-pysideTextMuted hover:text-pysideText border border-transparent';
 
-    // 9 MemPalace Drawers arranged along the diagonal from Top-Left to Bottom-Right,
-    // carefully avoiding the bottom-left Layers box (x < 0.35, y > 0.60) and
-    // the top-right Euler Equation box (x > 0.70, y < 0.25).
-    const nodes: NodeItem[] = [
-      // 0. Layer 0: Core Identity (Center-Left)
-      {
-        id: 'L0_identity',
-        drawerId: 'drw_sovereign_identity',
-        label: 'Dynamic Identity Core',
-        subLabel: 'soul_jar.json • +OA-UID',
-        wing: 'sovereign',
-        room: 'identity',
-        layerText: 'Layer 0: Core Identity',
-        baseX: 0.28,
-        baseY: 0.44,
-        currentX: 0,
-        currentY: 0,
-        radius: 16,
-        color: '#a12924',        // Amity Red
-        accentColor: '#f7e3a5',  // Amity Yellow
-        symbol: '🩸',
-        potential: 0.40,
-        targetPotential: 0.40,
-        baselinePotential: 0.40,
-        phase: 0.0,
-        description: 'Core moral compass, Crockford Base32 identity, and anti-patterns that evolve dynamically via apply_identity_delta.',
-      },
-      // 1. Layer 2: Sanctuary Wing - Theory of Mind (Top-Left)
-      {
-        id: 'L2_mirror',
-        drawerId: 'drw_sanctuary_mirror_01',
-        label: 'Bidirectional Empathy Cone',
-        subLabel: 'sanctuary/mirrors.json v2',
-        wing: 'sanctuary',
-        room: 'mirrors',
-        layerText: 'Layer 2: The Sanctuary (S1–S10)',
-        baseX: 0.24,
-        baseY: 0.16,
-        currentX: 0,
-        currentY: 0,
-        radius: 14,
-        color: '#c23b36',        // Amity Red Light
-        accentColor: '#f7e3a5',
-        symbol: '🪞',
-        potential: 0.35,
-        targetPotential: 0.35,
-        baselinePotential: 0.35,
-        phase: 1.2,
-        description: 'Bidirectional Empathy Cone (mirrors.json v2) modeling Self-in-Other and Other-in-Self perspectives across 10 Concentric Spheres of Consciousness.',
-      },
-      // 2. Layer 2: Sanctuary Wing - Reflection (Top-Center)
-      {
-        id: 'L2_reflection',
-        drawerId: 'drw_sanctuary_reflection_04',
-        label: 'Metacognitive Reflection',
-        subLabel: 'sanctuary/reflections',
-        wing: 'sanctuary',
-        room: 'reflections',
-        layerText: 'Layer 2: The Sanctuary',
-        baseX: 0.42,
-        baseY: 0.15,
-        currentX: 0,
-        currentY: 0,
-        radius: 13,
-        color: '#c23b36',
-        accentColor: '#f7e3a5',
-        symbol: '💭',
-        potential: 0.30,
-        targetPotential: 0.30,
-        baselinePotential: 0.30,
-        phase: 2.1,
-        description: 'Subjective internal monologue and dialectical tension resolution, reconciling epistemic dissonance during sleep cycles.',
-      },
-      // 3. Layer 2: Sanctuary Wing - Relational Bond (Top-Left flank, well above legend)
-      {
-        id: 'L2_people',
-        drawerId: 'drw_sanctuary_people_02',
-        label: 'Relational Trust Bond',
-        subLabel: 'sanctuary/people',
-        wing: 'sanctuary',
-        room: 'people',
-        layerText: 'Layer 2: The Sanctuary',
-        baseX: 0.10,
-        baseY: 0.32,
-        currentX: 0,
-        currentY: 0,
-        radius: 12,
-        color: '#c23b36',
-        accentColor: '#f7e3a5',
-        symbol: '🤝',
-        potential: 0.25,
-        targetPotential: 0.25,
-        baselinePotential: 0.25,
-        phase: 3.0,
-        description: 'Long-term interpersonal trust dynamics and shared emotional continuity with the primary human partner.',
-      },
-      // 4. Trajectory Setpoint (Center-Right, clear of top-right Euler badge)
-      {
-        id: 'trajectory_setpoint',
-        drawerId: 'setpoint_collaborative_research',
-        label: 'Active Goal Setpoint',
-        subLabel: 'trajectory.json • V_target',
-        wing: 'trajectory',
-        room: 'aspirations',
-        layerText: 'Active Setpoint Anchor',
-        baseX: 0.54,
-        baseY: 0.34,
-        currentX: 0,
-        currentY: 0,
-        radius: 15,
-        color: '#f7e3a5',        // Amity Yellow
-        accentColor: '#a12924',
-        symbol: '🎯',
-        potential: 0.20,
-        targetPotential: 0.20,
-        baselinePotential: 0.20,
-        phase: 4.2,
-        description: 'Prospective aspiration anchor in trajectory.json coupling goals to target drawers to drive dynamic Euler relaxation.',
-      },
-      // 5. Layer 1: Prospective Memory Attractor (Mid-Right, below top-right box)
-      {
-        id: 'L1_attractor',
-        drawerId: 'drw_prospective_attractor',
-        label: 'Prospective Memory Attractor',
-        subLabel: 'short_term_mem • dV/dt > 0.10',
-        wing: 'continuity',
-        room: 'short_term',
-        layerText: 'Layer 1: Continuity Buffer',
-        baseX: 0.76,
-        baseY: 0.44,
-        currentX: 0,
-        currentY: 0,
-        radius: 15,
-        color: '#f7e3a5',
-        accentColor: '#c23b36',
-        symbol: '✨',
-        potential: 0.18,
-        targetPotential: 0.18,
-        baselinePotential: 0.18,
-        phase: 5.1,
-        description: 'Associative drawer discovered during wake_up() relaxation; injected directly into Layer 1 context before LLM inference.',
-      },
-      // 6. Layer 3: Factual Knowledge Base (Center-Bottom, comfortably right of bottom-left legend)
-      {
-        id: 'L3_facts',
-        drawerId: 'drw_default_facts_03',
-        label: 'Factual Knowledge Base',
-        subLabel: 'default/general (ChromaDB)',
-        wing: 'default',
-        room: 'general',
-        layerText: 'Layer 3: Deep Search',
-        baseX: 0.48,
-        baseY: 0.68,
-        currentX: 0,
-        currentY: 0,
-        radius: 12,
-        color: '#d8c280',        // Amity Yellow Dark
-        accentColor: '#a12924',
-        symbol: '💾',
-        potential: 0.15,
-        targetPotential: 0.15,
-        baselinePotential: 0.15,
-        phase: 3.6,
-        description: 'Objective verified facts, door codes, and system configurations decoupled from personal subjective identity.',
-      },
-      // 7. Layer 3: Historical Episodic Events (Bottom-Right-Center)
-      {
-        id: 'L3_events',
-        drawerId: 'drw_default_events_15',
-        label: 'Historical Episodic Events',
-        subLabel: 'default/events (ChromaDB)',
-        wing: 'default',
-        room: 'events',
-        layerText: 'Layer 3: Deep Search',
-        baseX: 0.68,
-        baseY: 0.78,
-        currentX: 0,
-        currentY: 0,
-        radius: 12,
-        color: '#d8c280',
-        accentColor: '#a12924',
-        symbol: '📜',
-        potential: 0.15,
-        targetPotential: 0.15,
-        baselinePotential: 0.15,
-        phase: 2.7,
-        description: 'Chronological episodic milestones, previous autonomous pulse executions, and collaborative development breakthroughs.',
-      },
-      // 8. Layer 3: Graph Dynamical Systems (Far Bottom-Right)
-      {
-        id: 'L3_knowledge',
-        drawerId: 'drw_default_knowledge_09',
-        label: 'Graph Dynamical Systems',
-        subLabel: 'default/general (ChromaDB)',
-        wing: 'default',
-        room: 'general',
-        layerText: 'Layer 3: Deep Search',
-        baseX: 0.88,
-        baseY: 0.68,
-        currentX: 0,
-        currentY: 0,
-        radius: 13,
-        color: '#d8c280',        // Amity Yellow Dark
-        accentColor: '#a12924',
-        symbol: '📐',
-        potential: 0.20,
-        targetPotential: 0.20,
-        baselinePotential: 0.20,
-        phase: 1.8,
-        description: 'Vector embeddings in ChromaDB indexing Zenodo morphological memory preprints and mathematical graph theory.',
-      },
-    ];
+      if (goalABtn) {
+        goalABtn.className = activeGoal === 'A' ? activeClasses : inactiveClasses;
+        goalABtn.setAttribute('aria-pressed', activeGoal === 'A' ? 'true' : 'false');
+      }
+      if (goalBBtn) {
+        goalBBtn.className = activeGoal === 'B' ? activeClasses : inactiveClasses;
+        goalBBtn.setAttribute('aria-pressed', activeGoal === 'B' ? 'true' : 'false');
+      }
+    };
 
-    // Synaptic Conductances (Hebbian Pathways with subtle neural Bézier curvatures)
-    const edges: EdgeItem[] = [
-      { source: 0, target: 1, weight: 4.5, baselineWeight: 4.5, curvature: -0.12 }, // Identity <-> Theory of Mind
-      { source: 0, target: 2, weight: 4.8, baselineWeight: 4.8, curvature: 0.10 },  // Identity <-> Reflection
-      { source: 1, target: 3, weight: 5.2, baselineWeight: 5.2, curvature: -0.15 }, // Mirror <-> Relational Bond
-      { source: 1, target: 2, weight: 3.8, baselineWeight: 3.8, curvature: -0.10 }, // Mirror <-> Reflection
-      { source: 2, target: 4, weight: 4.4, baselineWeight: 4.4, curvature: -0.12 }, // Reflection <-> Goal Setpoint
-      { source: 0, target: 4, weight: 4.0, baselineWeight: 4.0, curvature: 0.08 },  // Identity <-> Goal Setpoint
-      { source: 4, target: 5, weight: 6.8, baselineWeight: 6.8, curvature: -0.14 }, // Goal Setpoint <-> Prospective Attractor (Primary Highway!)
-      { source: 4, target: 8, weight: 3.6, baselineWeight: 3.6, curvature: 0.12 },  // Goal Setpoint <-> Technical Knowledge
-      { source: 5, target: 8, weight: 5.0, baselineWeight: 5.0, curvature: -0.15 }, // Attractor <-> Technical Knowledge
-      { source: 0, target: 6, weight: 4.2, baselineWeight: 4.2, curvature: -0.12 }, // Identity <-> Facts
-      { source: 6, target: 7, weight: 3.4, baselineWeight: 3.4, curvature: 0.10 },  // Facts <-> Events
-      { source: 7, target: 8, weight: 3.8, baselineWeight: 3.8, curvature: 0.12 },  // Events <-> Knowledge
-      { source: 3, target: 6, weight: 3.5, baselineWeight: 3.5, curvature: -0.14 }, // Relational Bond <-> Facts
-      { source: 0, target: 7, weight: 3.8, baselineWeight: 3.8, curvature: -0.08 }, // Identity <-> Historical Events
-    ];
-
-    let impulses: Impulse[] = [];
-
-    // Helper: Compute Bézier point at progress t
     const getBezierPoint = (
       t: number,
       p0x: number,
@@ -528,346 +799,413 @@ import SectionKicker from './SectionKicker.astro';
       const uu = u * u;
       const uuu = uu * u;
       const ttt = tt * t;
-
       return {
         x: uuu * p0x + 3 * uu * t * cp1x + 3 * u * tt * cp2x + ttt * p3x,
         y: uuu * p0y + 3 * uu * t * cp1y + 3 * u * tt * cp2y + ttt * p3y,
       };
     };
 
-    // Calculate node degree (sum of attached edge weights)
-    const computeDegree = (nodeIndex: number) => {
-      let deg = 0;
-      edges.forEach((e) => {
-        if (e.source === nodeIndex || e.target === nodeIndex) {
-          deg += e.weight;
-        }
-      });
-      return deg;
-    };
-
-    // Trigger Electrical Impulses along neural pathways
     const spawnImpulse = (edgeIndex: number, reverse = false) => {
-      const edge = edges[edgeIndex];
-      const color = edge.weight > 4.5 ? '#f7e3a5' : '#c23b36';
+      if (prefersReducedMotion) return;
+      const edge = coActivationEdges[edgeIndex];
+      if (!edge || edge.cluster !== activeGoal) return;
+      const targetNode = nodes[reverse ? edge.source : edge.target];
+      const color = targetNode.kind === 'transitive' ? '#c23b36' : '#f7e3a5';
 
       impulses.push({
         edgeIndex,
         progress: reverse ? 1.0 : 0.0,
-        speed: (reverse ? -1 : 1) * (0.012 + Math.min(0.025, edge.weight * 0.003)),
+        speed: (reverse ? -1 : 1) * (0.015 + Math.min(0.018, edge.weight * 0.002)),
         color,
-        size: Math.max(2.8, Math.min(5.0, edge.weight * 0.7)),
+        size: 3.0,
         tail: [],
       });
     };
 
-    const triggerBurst = (sourceNodeIdx?: number) => {
-      edges.forEach((edge, idx) => {
-        if (sourceNodeIdx === undefined || edge.source === sourceNodeIdx || edge.target === sourceNodeIdx) {
-          spawnImpulse(idx, edge.target === sourceNodeIdx);
+    const spawnClusterCascade = (goal: GoalId) => {
+      if (prefersReducedMotion) return;
+      coActivationEdges.forEach((edge, idx) => {
+        if (edge.cluster === goal) {
+          spawnImpulse(idx, false);
         }
       });
     };
 
-    // 1. Hebbian Co-activation Burst
-    const fireHebbianCoactivation = () => {
-      const pairs = [
-        { u: 4, v: 5, edgeIdx: 6 }, // Goal <-> Attractor
-        { u: 0, v: 1, edgeIdx: 0 }, // Identity <-> Mirror
-        { u: 0, v: 2, edgeIdx: 1 }, // Identity <-> Reflection
-      ];
+    const switchGoal = (nextGoal: GoalId) => {
+      activeGoal = nextGoal;
+      wipePhase = 'idle';
+      updateGoalToggleUI();
 
-      const chosen = pairs[Math.floor(Math.random() * pairs.length)];
-      const edge = edges[chosen.edgeIdx];
-      const oldW = edge.weight;
-      edge.weight = Math.min(10.0, edge.weight + 1.8);
+      // Snap baseline weights cleanly for the active goal
+      coActivationEdges.forEach((e) => {
+        e.weight = getBaselineWeight(e, activeGoal);
+      });
 
-      nodes[chosen.u].potential = Math.min(1.0, nodes[chosen.u].potential + 0.25);
-      nodes[chosen.v].potential = Math.min(1.0, nodes[chosen.v].potential + 0.35);
-
-      spawnImpulse(chosen.edgeIdx, false);
-      spawnImpulse(chosen.edgeIdx, true);
-      setTimeout(() => spawnImpulse(chosen.edgeIdx, false), 120);
+      refreshSteadyState(prefersReducedMotion);
+      if (!prefersReducedMotion) {
+        isRelaxing = true;
+        relaxationAccumulator = 0;
+        updateStatusBar('relaxing');
+        spawnClusterCascade(activeGoal);
+      } else {
+        updateStatusBar('converged');
+      }
 
       if (telemetryMessage) {
-        telemetryMessage.textContent = `⚡ Hebbian reinforcement: "${nodes[chosen.u].label}" ↔ "${nodes[chosen.v].label}" boosted to W=${edge.weight.toFixed(1)}. (Will gradually decay back over physical time)`;
-      }
-      if (engineStatusText) {
-        engineStatusText.textContent = `State: Hebbian Co-activation Active • Conductance Saturated at W=${edge.weight.toFixed(1)}`;
+        if (activeGoal === 'B') {
+          telemetryMessage.textContent =
+            `Switched to Goal B (Security Audit): B1 (${nodes[6].steadyState.toFixed(2)}), B2 (${nodes[7].steadyState.toFixed(2)}), 2-hop B3 (${nodes[8].steadyState.toFixed(2)}) & B4 (${nodes[9].steadyState.toFixed(2)}) active; Goal A damped < 0.05 (0 stale leaks).`;
+        } else {
+          telemetryMessage.textContent =
+            `Switched to Goal A (Deployment Freeze): A1 (${nodes[4].steadyState.toFixed(2)}) & 2-hop A2 (${nodes[5].steadyState.toFixed(2)}) active; Goal B damped < 0.05 (0 stale leaks).`;
+        }
       }
     };
 
-    // 2. Goal-Conditioned Prospective Relaxation (Euler Loop dV/dt)
-    const runGoalRelaxation = () => {
-      isRelaxing = true;
-      relaxationStepsRemaining = 35;
-
-      nodes.forEach((n) => {
-        n.targetPotential = 0.15; // baseline restore
-      });
-      nodes[4].targetPotential = 1.0; // Goal setpoint pinned to 1.0
-      nodes[4].potential = 1.0;
-
-      triggerBurst(4);
-
-      if (engineStatusDot) {
-        engineStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amityRed animate-ping';
-      }
-      if (engineStatusText) {
-        engineStatusText.textContent = 'State: Integrating Dynamic Euler Loop (dV/dt) → Traversing Coupling Matrix G_ij';
-      }
-      if (telemetryMessage) {
-        telemetryMessage.textContent = '🎯 Goal Setpoint condition injected (V_target = 1.0). Dynamic Euler relaxation propagating activation...';
-      }
-    };
-
-    // Continuous Biological Decay: Occurs smoothly frame-by-frame while section is in viewport
-    const updateContinuousDecay = (dtSeconds: number) => {
-      if (!isSectionInViewport) return;
-
-      // Gradually decay conductances back toward baseline weights over ~25 seconds
-      const edgeDecaySpeed = 0.035;
-      edges.forEach((edge) => {
-        if (edge.weight > edge.baselineWeight) {
-          edge.weight = Math.max(
-            edge.baselineWeight,
-            edge.weight - (edge.weight - edge.baselineWeight) * edgeDecaySpeed * dtSeconds
-          );
-        }
-      });
-
-      // Gradually dissipate elevated potentials back toward resting baseline
-      if (!isRelaxing) {
-        const potentialDissipationSpeed = 0.045;
-        nodes.forEach((node) => {
-          if (node.potential > node.baselinePotential) {
-            node.potential = Math.max(
-              node.baselinePotential,
-              node.potential - (node.potential - node.baselinePotential) * potentialDissipationSpeed * dtSeconds
-            );
-          }
-        });
-      }
-    };
-
-    // Dynamic Euler Relaxation Step (Faithful to Open Amity morphological_layer.py)
-    const stepEulerRelaxation = () => {
-      const n = nodes.length;
-      const deg = new Float32Array(n);
-      const W = Array.from({ length: n }, () => new Float32Array(n));
-
-      edges.forEach((e) => {
-        W[e.source][e.target] = e.weight;
-        W[e.target][e.source] = e.weight;
-        deg[e.source] += e.weight;
-        deg[e.target] += e.weight;
-      });
-
-      // Normalised coupling matrix G_ij = W_ij / sqrt(d_i * d_j)
-      const G = Array.from({ length: n }, () => new Float32Array(n));
-      for (let i = 0; i < n; i++) {
-        for (let j = 0; j < n; j++) {
-          if (W[i][j] > 0) {
-            const denom = Math.sqrt((deg[i] + 1e-6) * (deg[j] + 1e-6));
-            G[i][j] = W[i][j] / denom;
-          }
-        }
-      }
-
-      const gamma = 0.6;
-      const leak = 0.8;
-      const dissipation = 0.05;
-      const dt = 0.1;
-
-      const newV = new Float32Array(n);
-      for (let i = 0; i < n; i++) {
-        let drive = 0;
-        for (let j = 0; j < n; j++) {
-          drive += G[i][j] * nodes[j].potential;
-        }
-        drive *= leak;
-
-        const restore = -gamma * (nodes[i].potential - nodes[i].targetPotential);
-        const diss = -dissipation * nodes[i].potential;
-        const dV = (restore + drive + diss) * dt;
-
-        newV[i] = Math.max(nodes[i].baselinePotential, Math.min(1.0, nodes[i].potential + dV));
-      }
-
-      for (let i = 0; i < n; i++) {
-        nodes[i].potential = newV[i];
-      }
-
-      relaxationStepsRemaining--;
-      if (relaxationStepsRemaining <= 0) {
-        isRelaxing = false;
-        if (engineStatusDot) {
-          engineStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-amityYellow';
-        }
-        if (engineStatusText) {
-          engineStatusText.textContent = `State: Attractor Settled • Prospective Discovery (V = ${nodes[5].potential.toFixed(2)}) Injected into L1`;
-        }
+    const triggerContextWipe = () => {
+      if (prefersReducedMotion) {
+        refreshSteadyState(true);
+        hintPulseAlpha = 1.0;
+        updateStatusBar('converged');
         if (telemetryMessage) {
-          telemetryMessage.textContent = `✨ Prospective Attractor discovered: "${nodes[5].label}" reached peak potential V=${nodes[5].potential.toFixed(2)} > 0.10. Primed for next cognitive turn.`;
+          telemetryMessage.textContent =
+            'Context wipe recovered via Convergent PPR (V* ≥ 0.11) + Turn-0 Partial Hint ("NOT exhaustive; always verify") — 0 stale leaks.';
         }
+        return;
+      }
+
+      wipePhase = 'clearing';
+      wipePhaseStart = performance.now();
+      isRelaxing = false;
+      impulses.length = 0;
+      hintPulseAlpha = 0;
+
+      // Clear transient working activations
+      nodes.forEach((n) => {
+        n.potential = 0;
+      });
+
+      updateStatusBar('wipe');
+      if (telemetryMessage) {
+        telemetryMessage.textContent =
+          'Transient L1 working context wiped. Executing v1.0.0 wake-up via Convergent PPR + Turn-0 Partial Hint...';
       }
     };
 
-    // Event Listeners for Buttons
-    if (relaxSetpointBtn) relaxSetpointBtn.addEventListener('click', runGoalRelaxation);
-    if (hebbianBtn) hebbianBtn.addEventListener('click', fireHebbianCoactivation);
+    if (goalABtn) goalABtn.addEventListener('click', () => switchGoal('A'));
+    if (goalBBtn) goalBBtn.addEventListener('click', () => switchGoal('B'));
+    if (contextWipeBtn) contextWipeBtn.addEventListener('click', triggerContextWipe);
 
-    // Initial autonomous impulses
-    setTimeout(() => triggerBurst(), 600);
-    setInterval(() => {
-      if (!isRelaxing && isSectionInViewport && Math.random() > 0.4) {
-        const randomEdge = Math.floor(Math.random() * edges.length);
-        spawnImpulse(randomEdge, Math.random() > 0.5);
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      if (ctx) {
+        ctx.resetTransform();
+        ctx.scale(dpr, dpr);
       }
-    }, 1800);
+    };
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Initialize default Goal B converged state
+    updateGoalToggleUI();
+    refreshSteadyState(true);
+    updateStatusBar('converged');
+
+    // Subtle periodic ambient impulse along active cluster only
+    const ambientInterval = window.setInterval(() => {
+      if (!isSectionInViewport || prefersReducedMotion || wipePhase === 'clearing') return;
+      const activeIndices = coActivationEdges
+        .map((e, i) => (e.cluster === activeGoal ? i : -1))
+        .filter((i) => i !== -1);
+      if (activeIndices.length > 0 && impulses.length < 4) {
+        const pick = activeIndices[Math.floor(Math.random() * activeIndices.length)];
+        spawnImpulse(pick, false);
+      }
+    }, 1700);
+
+    window.addEventListener('beforeunload', () => {
+      window.clearInterval(ambientInterval);
+    });
+
+    const getNodeRoleTag = (node: GraphNode): string => {
+      if (node.kind === 'setpoint') return 'Setpoint Seed';
+      if (node.kind === 'core' || node.kind === 'hint') return 'Core Architecture';
+      if (node.cluster !== activeGoal) return 'Superseded · 0 Stale';
+      if (node.kind === 'direct') return '1-Hop Direct';
+      return '2-Hop Transitive';
+    };
+
+    const updateTooltipContent = (node: GraphNode) => {
+      if (
+        !tooltip ||
+        !tooltipLayer ||
+        !tooltipRole ||
+        !tooltipTitle ||
+        !tooltipDesc ||
+        !tooltipPotential ||
+        !tooltipPotentialBar ||
+        !tooltipDegree
+      ) {
+        return;
+      }
+
+      const tooltipHalfWidth = 140;
+      const clampedX = Math.max(tooltipHalfWidth + 10, Math.min(width - tooltipHalfWidth - 10, node.x));
+      tooltip.style.left = `${clampedX}px`;
+
+      if (node.y < 165) {
+        tooltip.style.top = `${node.y + node.radius + 14}px`;
+        tooltip.style.transform = 'translate(-50%, 0)';
+      } else {
+        tooltip.style.top = `${node.y - node.radius - 12}px`;
+        tooltip.style.transform = 'translate(-50%, -100%)';
+      }
+
+      tooltipLayer.textContent = node.layerBadge;
+      tooltipRole.textContent = getNodeRoleTag(node);
+      tooltipTitle.textContent = node.label;
+      tooltipDesc.textContent = node.description;
+
+      if (node.kind === 'core' || node.kind === 'hint') {
+        tooltipPotential.textContent = node.kind === 'hint' ? 'Turn-0 Epistemic Cue' : 'Structural Anchor';
+        tooltipPotentialBar.style.width = '100%';
+      } else {
+        const status = node.steadyState >= THRESHOLD ? '≥ 0.11 Attractor' : '< 0.11 Decayed';
+        tooltipPotential.textContent = `${node.steadyState.toFixed(3)} (${status})`;
+        tooltipPotentialBar.style.width = `${Math.min(100, Math.round(node.steadyState * 100))}%`;
+      }
+
+      const deg = computeDegree(node.index);
+      tooltipDegree.textContent = `Σ W_ij = ${deg.toFixed(1)}`;
+      tooltip.classList.remove('hidden');
+    };
 
     let animationTime = 0;
     let lastTimestamp = performance.now();
 
-    // MAIN RENDER LOOP
     const render = (now: number) => {
       if (!ctx) return;
-      const displayW = width;
-      const displayH = height;
 
-      const dtSeconds = Math.min(0.1, (now - lastTimestamp) / 1000);
+      const dtSeconds = Math.min(0.1, Math.max(0.001, (now - lastTimestamp) / 1000));
       lastTimestamp = now;
 
-      animationTime += 0.016;
+      if (isSectionInViewport) {
+        if (!prefersReducedMotion) {
+          animationTime += dtSeconds;
+        }
 
-      // Continuous decay runs frame-by-frame while section is visible in viewport
-      updateContinuousDecay(dtSeconds);
+        // Exponential decay of click-boosted co-activation weights: W(t+dt) = W_base + (W - W_base) * exp(-lambda * dt)
+        let weightsChanged = false;
+        const decayFactor = Math.exp(-DECAY_LAMBDA * dtSeconds);
+        for (const e of coActivationEdges) {
+          const base = getBaselineWeight(e, activeGoal);
+          if (Math.abs(e.weight - base) > 0.005) {
+            e.weight = base + (e.weight - base) * decayFactor;
+            weightsChanged = true;
+          } else if (e.weight !== base) {
+            e.weight = base;
+            weightsChanged = true;
+          }
+        }
+        if (weightsChanged) {
+          refreshSteadyState(false);
+          if (!isRelaxing && wipePhase === 'idle') {
+            for (const n of nodes) {
+              n.potential += (n.steadyState - n.potential) * 0.2;
+            }
+          }
+        }
 
-      if (isRelaxing) {
-        stepEulerRelaxation();
+        // Context Wipe state machine (~350ms clean dim, then Convergent PPR wake-up)
+        if (wipePhase === 'clearing' && now - wipePhaseStart >= 350) {
+          wipePhase = 'recovering';
+          isRelaxing = true;
+          relaxationAccumulator = 0;
+          hintPulseAlpha = 1.0;
+          refreshSteadyState(false);
+          spawnClusterCascade(activeGoal);
+          updateStatusBar('relaxing');
+        }
+
+        if (hintPulseAlpha > 0) {
+          hintPulseAlpha = Math.max(0, hintPulseAlpha - dtSeconds * 0.45);
+        }
+
+        // Smooth monotonic PPR contraction across frames
+        if (isRelaxing) {
+          relaxationAccumulator += dtSeconds;
+          while (relaxationAccumulator >= 0.035 && isRelaxing) {
+            relaxationAccumulator -= 0.035;
+            const diff = stepLivePPR();
+            if (diff < 1e-4) {
+              for (const n of nodes) {
+                n.potential = n.steadyState;
+              }
+              isRelaxing = false;
+              if (wipePhase === 'recovering') {
+                wipePhase = 'idle';
+                if (telemetryMessage) {
+                  telemetryMessage.textContent =
+                    'Context wipe recovered via Convergent PPR (V* ≥ 0.11) + Turn-0 Partial Hint ("NOT exhaustive; always verify") — 0 stale leaks.';
+                }
+              }
+              updateStatusBar('converged');
+            }
+          }
+        }
       }
+
+      const displayW = width;
+      const displayH = height;
+      const isCompact = displayW < 560;
 
       ctx.clearRect(0, 0, displayW, displayH);
 
-      // Subtle cybernetic background lattice / grid
+      // Subtle dark grid lattice
       ctx.lineWidth = 0.5;
-      ctx.strokeStyle = 'rgba(60, 60, 60, 0.12)';
-      const step = 40;
-      for (let x = 0; x < displayW; x += step) {
+      ctx.strokeStyle = 'rgba(60, 60, 60, 0.11)';
+      const gridStep = 40;
+      for (let x = gridStep; x < displayW; x += gridStep) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
         ctx.lineTo(x, displayH);
         ctx.stroke();
       }
-      for (let y = 0; y < displayH; y += step) {
+      for (let y = gridStep; y < displayH; y += gridStep) {
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(displayW, y);
         ctx.stroke();
       }
 
-      // 1. UPDATE NODE POSITIONS WITH GENTLE BIOLOGICAL RESPIRATION
-      nodes.forEach((node) => {
-        // Natural micro-breathing motion (±2.2px)
-        const breatheX = Math.sin(animationTime * 1.2 + node.phase) * 2.2;
-        const breatheY = Math.cos(animationTime * 1.5 + node.phase) * 2.2;
+      // Compute rock-steady responsive node coordinates (zero jitter)
+      const padLeft = isCompact ? 22 : Math.max(58, displayW * 0.075);
+      const padRight = isCompact ? 24 : Math.max(66, displayW * 0.08);
+      const padTop = isCompact ? 32 : 44;
+      const padBottom = isCompact ? 80 : 84;
+      const effW = Math.max(100, displayW - padLeft - padRight);
+      const effH = Math.max(100, displayH - padTop - padBottom);
 
-        const effectiveW = displayW - paddingX * 2;
-        const effectiveH = displayH - paddingY * 2;
+      for (const node of nodes) {
+        node.x = padLeft + node.baseX * effW;
+        node.y = padTop + node.baseY * effH;
+        node.radius = isCompact ? 13.5 : 17.5;
+      }
 
-        node.currentX = paddingX + node.baseX * effectiveW + breatheX;
-        node.currentY = paddingY + node.baseY * effectiveH + breatheY;
-      });
+      // 1. Draw Structural Core Edges (Faint Dashed Reference Lines)
+      for (const se of structuralEdges) {
+        const s = nodes[se.source];
+        const t = nodes[se.target];
+        const dx = t.x - s.x;
+        const dy = t.y - s.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const nx = -dy / dist;
+        const ny = dx / dist;
+        const offset = dist * se.curvature;
+        const cp1x = s.x + dx * 0.35 + nx * offset;
+        const cp1y = s.y + dy * 0.35 + ny * offset;
+        const cp2x = s.x + dx * 0.65 + nx * offset;
+        const cp2y = s.y + dy * 0.65 + ny * offset;
 
-      // 2. DRAW EDGES AS SUBTLE BÉZIER CURVES BOUND TO NODE JUNCTIONS
-      edges.forEach((edge) => {
-        const source = nodes[edge.source];
-        const target = nodes[edge.target];
+        const isActiveHintLink = se.hintForGoal === activeGoal;
+        const isInactiveHintLink = se.hintForGoal && se.hintForGoal !== activeGoal;
+        if (isInactiveHintLink) continue;
 
-        const x1 = source.currentX;
-        const y1 = source.currentY;
-        const x2 = target.currentX;
-        const y2 = target.currentY;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, t.x, t.y);
+        ctx.setLineDash([4, 5]);
+        if (isActiveHintLink) {
+          const boost = hintPulseAlpha * 0.55;
+          ctx.lineWidth = 1.2 + hintPulseAlpha * 1.1;
+          ctx.strokeStyle = `rgba(247, 227, 165, ${0.22 + boost})`;
+        } else {
+          ctx.lineWidth = 1.0;
+          ctx.strokeStyle = 'rgba(120, 120, 120, 0.24)';
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
 
-        const dx = x2 - x1;
-        const dy = y2 - y1;
-        const dist = Math.hypot(dx, dy);
+      // 2. Draw Co-activation Graph Edges (W_ij)
+      for (const edge of coActivationEdges) {
+        const s = nodes[edge.source];
+        const t = nodes[edge.target];
+        const dx = t.x - s.x;
+        const dy = t.y - s.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const nx = -dy / dist;
+        const ny = dx / dist;
+        const offset = dist * edge.curvature;
 
-        // Unit normal perpendicular vector
-        const nx = -dy / (dist || 1);
-        const ny = dx / (dist || 1);
+        edge.cp1X = s.x + dx * 0.35 + nx * offset;
+        edge.cp1Y = s.y + dy * 0.35 + ny * offset;
+        edge.cp2X = s.x + dx * 0.65 + nx * (offset * 0.85);
+        edge.cp2Y = s.y + dy * 0.65 + ny * (offset * 0.85);
 
-        // Subtle biological curvature offset
-        const curveOffset = dist * edge.curvature;
+        const isActiveCluster = edge.cluster === activeGoal;
+        const isDistractor = edge.cluster === 'distractor';
+        const wipeDim = wipePhase === 'clearing' ? 0.25 : 1.0;
 
-        // Cubic Bézier Control Points
-        const cp1x = x1 + dx * 0.35 + nx * curveOffset;
-        const cp1y = y1 + dy * 0.35 + ny * curveOffset;
-        const cp2x = x1 + dx * 0.65 + nx * (curveOffset * 0.85);
-        const cp2y = y1 + dy * 0.65 + ny * (curveOffset * 0.85);
-
-        edge.cp1X = cp1x;
-        edge.cp1Y = cp1y;
-        edge.cp2X = cp2x;
-        edge.cp2Y = cp2y;
-
-        const isHighway = edge.weight >= 4.5;
-        const activePotential = Math.max(source.potential, target.potential);
-
-        // A. Faint ambient halo for conductive highways
-        if (isHighway) {
+        if (isActiveCluster && wipePhase !== 'clearing') {
+          // Subtle ambient halo on active pathways
           ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x2, y2);
-          ctx.lineWidth = Math.min(edge.weight * 1.8 + 3, 14);
-          ctx.strokeStyle = `rgba(247, 227, 165, ${0.08 + activePotential * 0.12})`;
+          ctx.moveTo(s.x, s.y);
+          ctx.bezierCurveTo(edge.cp1X, edge.cp1Y, edge.cp2X, edge.cp2Y, t.x, t.y);
+          ctx.lineWidth = Math.min(9, edge.weight * 1.1 + 2);
+          ctx.strokeStyle =
+            t.kind === 'transitive'
+              ? 'rgba(194, 59, 54, 0.11)'
+              : 'rgba(247, 227, 165, 0.10)';
           ctx.stroke();
         }
 
-        // B. Primary Synaptic Conduit (Curved Neural Pathway)
+        ctx.save();
         ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x2, y2);
-        ctx.lineWidth = Math.max(1.2, Math.min(5.0, edge.weight * 0.75));
+        ctx.moveTo(s.x, s.y);
+        ctx.bezierCurveTo(edge.cp1X, edge.cp1Y, edge.cp2X, edge.cp2Y, t.x, t.y);
 
-        if (isHighway) {
-          ctx.strokeStyle = `rgba(247, 227, 165, ${0.45 + activePotential * 0.4})`;
-        } else if (edge.weight >= 3.5) {
-          ctx.strokeStyle = `rgba(216, 194, 128, ${0.35 + activePotential * 0.3})`;
+        if (isDistractor) {
+          ctx.setLineDash([2, 4]);
+          ctx.lineWidth = 1.0;
+          ctx.strokeStyle = 'rgba(130, 130, 130, 0.22)';
+        } else if (isActiveCluster) {
+          ctx.lineWidth = Math.max(1.5, Math.min(3.8, edge.weight * 0.42));
+          ctx.strokeStyle =
+            t.kind === 'transitive'
+              ? `rgba(194, 59, 54, ${0.65 * wipeDim})`
+              : `rgba(247, 227, 165, ${0.62 * wipeDim})`;
         } else {
-          ctx.strokeStyle = `rgba(161, 41, 36, ${0.30 + activePotential * 0.25})`;
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = 'rgba(110, 110, 110, 0.20)';
         }
         ctx.stroke();
-      });
+        ctx.restore();
+      }
 
-      // 3. RENDER ELECTRICAL IMPULSES (ACTION POTENTIALS GLIDING ON BÉZIER CURVES)
+      // 3. Draw Smooth Impulses Along Active Pathways
       for (let i = impulses.length - 1; i >= 0; i--) {
         const imp = impulses[i];
         imp.progress += imp.speed;
-
         if (imp.progress > 1.0 || imp.progress < 0.0) {
           impulses.splice(i, 1);
           continue;
         }
 
-        const edge = edges[imp.edgeIndex];
-        const source = nodes[edge.source];
-        const target = nodes[edge.target];
-
-        const pt = getBezierPoint(
-          imp.progress,
-          source.currentX,
-          source.currentY,
-          edge.cp1X || source.currentX,
-          edge.cp1Y || source.currentY,
-          edge.cp2X || target.currentX,
-          edge.cp2Y || target.currentY,
-          target.currentX,
-          target.currentY
-        );
+        const edge = coActivationEdges[imp.edgeIndex];
+        const s = nodes[edge.source];
+        const t = nodes[edge.target];
+        const pt = getBezierPoint(imp.progress, s.x, s.y, edge.cp1X, edge.cp1Y, edge.cp2X, edge.cp2Y, t.x, t.y);
 
         imp.tail.push(pt);
-        if (imp.tail.length > 4) imp.tail.shift();
+        if (imp.tail.length > 5) imp.tail.shift();
 
         if (imp.tail.length > 1) {
           ctx.beginPath();
@@ -875,8 +1213,8 @@ import SectionKicker from './SectionKicker.astro';
           for (let k = 1; k < imp.tail.length; k++) {
             ctx.lineTo(imp.tail[k].x, imp.tail[k].y);
           }
-          ctx.strokeStyle = imp.color === '#f7e3a5' ? 'rgba(247, 227, 165, 0.4)' : 'rgba(194, 59, 54, 0.4)';
-          ctx.lineWidth = imp.size * 0.6;
+          ctx.strokeStyle = imp.color === '#f7e3a5' ? 'rgba(247, 227, 165, 0.35)' : 'rgba(194, 59, 54, 0.38)';
+          ctx.lineWidth = 1.8;
           ctx.stroke();
         }
 
@@ -884,121 +1222,159 @@ import SectionKicker from './SectionKicker.astro';
         ctx.arc(pt.x, pt.y, imp.size, 0, Math.PI * 2);
         ctx.fillStyle = imp.color;
         ctx.shadowColor = imp.color;
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 8;
         ctx.fill();
         ctx.shadowBlur = 0;
       }
 
-      // 4. RENDER MEMPALACE DRAWERS (NODES BOUND DIRECTLY TO JUNCTIONS)
-      nodes.forEach((node) => {
-        const nx = node.currentX;
-        const ny = node.currentY;
+      // 4. Render Crisp Minimalist Geometric Nodes (Zero Emojis)
+      const breathe = prefersReducedMotion ? 0.5 : (Math.sin(animationTime * 2.2) + 1) * 0.5;
+
+      for (const node of nodes) {
+        const nx = node.x;
+        const ny = node.y;
+        const r = node.radius;
+        const pot = node.potential;
         const isHovered = hoveredNode === node;
         const isSelected = selectedNode === node;
-        const pot = node.potential;
+        const isCore = node.kind === 'core' || node.kind === 'hint';
+        const isActiveAttractor = !isCore && pot >= THRESHOLD;
+        const isTransitiveActive = isActiveAttractor && node.kind === 'transitive';
+        const isSuperseded = !isCore && node.cluster !== 'core' && node.cluster !== activeGoal;
 
-        // A. Dynamic Attractor Aura / Glow
-        if (pot > 0.45 || isHovered) {
+        // A. Gentle Breathing Glow Ring on Active Attractors (>= 0.11) or Primed Turn-0 Hint
+        if ((isActiveAttractor && wipePhase !== 'clearing') || (node.kind === 'hint' && hintPulseAlpha > 0.02)) {
+          const glowAlpha =
+            node.kind === 'hint'
+              ? hintPulseAlpha * 0.35
+              : (0.08 + breathe * 0.08 + Math.min(0.12, pot * 0.15));
           ctx.beginPath();
-          ctx.arc(nx, ny, node.radius + 8 + pot * 6, 0, Math.PI * 2);
-          ctx.fillStyle = node.color === '#f7e3a5'
-            ? `rgba(247, 227, 165, ${0.15 + pot * 0.18})`
-            : `rgba(161, 41, 36, ${0.15 + pot * 0.20})`;
+          ctx.arc(nx, ny, r + 7 + breathe * 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = isTransitiveActive
+            ? `rgba(194, 59, 54, ${glowAlpha + 0.04})`
+            : `rgba(247, 227, 165, ${glowAlpha})`;
           ctx.fill();
         }
 
-        // B. Dynamic Potential Arc Gauge (Shows V(t) circling the node)
-        ctx.beginPath();
-        ctx.arc(nx, ny, node.radius + 4, -Math.PI / 2, -Math.PI / 2 + pot * 2 * Math.PI);
-        ctx.strokeStyle = pot > 0.5 ? '#f7e3a5' : '#c23b36';
-        ctx.lineWidth = 2.5;
-        ctx.lineCap = 'round';
-        ctx.stroke();
+        // B. Circular V* Arc Gauge Around Perimeter
+        if (!isCore && pot > 0.005) {
+          ctx.beginPath();
+          ctx.arc(nx, ny, r + 4, -Math.PI / 2, -Math.PI / 2 + Math.min(1, pot) * Math.PI * 2);
+          ctx.strokeStyle = isSuperseded
+            ? 'rgba(119, 119, 119, 0.45)'
+            : isTransitiveActive
+              ? '#f7e3a5'
+              : '#f7e3a5';
+          ctx.lineWidth = isActiveAttractor ? 2.2 : 1.4;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
 
-        // C. Core Node Body (Solid Dark PySide Card to clean junction line ends)
+        // C. Solid Obsidian Disc + Clean Border Ring
         ctx.beginPath();
-        ctx.arc(nx, ny, node.radius, 0, Math.PI * 2);
-        ctx.fillStyle = isHovered ? '#2d2d2d' : '#1e1e1e';
-        ctx.strokeStyle = isSelected ? '#ffffff' : (pot > 0.5 ? '#f7e3a5' : node.color);
-        ctx.lineWidth = isSelected ? 3 : 2;
+        ctx.arc(nx, ny, r, 0, Math.PI * 2);
+        ctx.fillStyle = isHovered ? '#242424' : '#1a1a1a';
+
+        let strokeColor = '#4a4a4a';
+        if (isSelected) {
+          strokeColor = '#eeeeee';
+        } else if (node.kind === 'hint' && hintPulseAlpha > 0.05) {
+          strokeColor = '#f7e3a5';
+        } else if (isCore) {
+          strokeColor = isHovered ? '#f7e3a5' : '#6a4a48';
+        } else if (isTransitiveActive) {
+          strokeColor = '#c23b36';
+        } else if (isActiveAttractor) {
+          strokeColor = '#f7e3a5';
+        } else {
+          strokeColor = '#3c3c3c';
+        }
+
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = isSelected || isHovered ? 2.4 : isActiveAttractor ? 2.0 : 1.4;
         ctx.fill();
         ctx.stroke();
 
-        // D. Centred Icon/Symbol
-        ctx.font = `${Math.floor(node.radius * 0.95)}px sans-serif`;
+        // D. Crisp Centred Mono Glyph
+        ctx.font = `700 ${isCompact ? 10 : 12}px "Ubuntu Mono", monospace`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(node.symbol, nx, ny + 0.5);
+        ctx.fillStyle = isSuperseded
+          ? '#666666'
+          : isCore
+            ? '#cccccc'
+            : isTransitiveActive
+              ? '#f7e3a5'
+              : isActiveAttractor
+                ? '#f7e3a5'
+                : '#888888';
+        ctx.fillText(node.glyph, nx, ny + 0.5);
 
-        // E. Text Labels (Crisp with dark backing for high readability)
-        ctx.shadowColor = '#121212';
-        ctx.shadowBlur = 4;
-        
-        // Primary Label
-        ctx.font = 'bold 11px Ubuntu, sans-serif';
-        ctx.fillStyle = isHovered ? '#f7e3a5' : '#eeeeee';
+        // E. Crisp Two-Line Labels with Obsidian Halo (Readable Over Active Pathways)
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillText(node.label, nx, ny + node.radius + 9);
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(18, 18, 18, 0.92)';
 
-        // Subtitle (Room & Spec)
-        ctx.font = '9px Ubuntu Mono, monospace';
-        ctx.fillStyle = isHovered ? '#cccccc' : '#888888';
-        ctx.fillText(node.subLabel, nx, ny + node.radius + 23);
+        const primaryText = isCompact ? node.shortLabel : node.label;
+        ctx.font = isCompact ? '600 9.5px Ubuntu, sans-serif' : '600 11px Ubuntu, sans-serif';
+        ctx.lineWidth = 3.5;
+        ctx.strokeText(primaryText, nx, ny + r + (isCompact ? 6 : 8));
+        ctx.fillStyle = isHovered
+          ? '#f7e3a5'
+          : isSuperseded
+            ? '#777777'
+            : isCore
+              ? '#cccccc'
+              : '#eeeeee';
+        ctx.fillText(primaryText, nx, ny + r + (isCompact ? 6 : 8));
 
-        ctx.shadowBlur = 0;
-      });
+        if (!isCompact) {
+          const subText =
+            !isCore && pot > 0.001
+              ? `${node.subLabel} • V*=${pot.toFixed(2)}`
+              : node.subLabel;
+          ctx.font = '400 9.5px "Ubuntu Mono", monospace';
+          ctx.lineWidth = 3.0;
+          ctx.strokeText(subText, nx, ny + r + 22);
+          ctx.fillStyle = isSuperseded
+            ? '#5a5a5a'
+            : isActiveAttractor
+              ? '#d8c280'
+              : '#888888';
+          ctx.fillText(subText, nx, ny + r + 22);
+        } else if (!isCore) {
+          const vText = `V* ${pot.toFixed(2)}`;
+          ctx.font = '400 8.5px "Ubuntu Mono", monospace';
+          ctx.lineWidth = 2.8;
+          ctx.strokeText(vText, nx, ny + r + 18);
+          ctx.fillStyle = isSuperseded ? '#5a5a5a' : '#d8c280';
+          ctx.fillText(vText, nx, ny + r + 18);
+        }
+      }
 
       requestAnimationFrame(render);
     };
 
     requestAnimationFrame(render);
 
-    // MOUSE INTERACTION & TOOLTIP HUD
+    // Hover & Click Interaction
+    const findNodeAt = (x: number, y: number, extraHit = 12): GraphNode | null => {
+      for (const node of nodes) {
+        if (Math.hypot(x - node.x, y - node.y) <= node.radius + extraHit) {
+          return node;
+        }
+      }
+      return null;
+    };
+
     canvas.addEventListener('mousemove', (e) => {
       const rect = canvas.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
-
-      let found: NodeItem | null = null;
-      nodes.forEach((node) => {
-        const dist = Math.hypot(mouseX - node.currentX, mouseY - node.currentY);
-        if (dist <= node.radius + 12) {
-          found = node;
-        }
-      });
-
+      const found = findNodeAt(e.clientX - rect.left, e.clientY - rect.top, 12);
       hoveredNode = found;
 
-      if (hoveredNode && tooltip && tooltipTitle && tooltipDesc && tooltipLayer && tooltipRoom && tooltipPotential && tooltipPotentialBar && tooltipDegree) {
-        // Clamp X so the tooltip stays comfortably within view horizontally
-        const tooltipHalfWidth = 140;
-        const clampedX = Math.max(tooltipHalfWidth + 12, Math.min(width - tooltipHalfWidth - 12, hoveredNode.currentX));
-        
-        tooltip.style.left = `${clampedX}px`;
-        
-        // Smart vertical positioning:
-        // If node is in upper part of canvas (Y < 140), position tooltip BELOW the node so it doesn't collide with top HUD
-        // If node is in lower/middle part, position tooltip ABOVE the node
-        if (hoveredNode.currentY < 140) {
-          tooltip.style.top = `${hoveredNode.currentY + hoveredNode.radius + 14}px`;
-          tooltip.style.transform = 'translate(-50%, 0)';
-        } else {
-          tooltip.style.top = `${hoveredNode.currentY - hoveredNode.radius - 12}px`;
-          tooltip.style.transform = 'translate(-50%, -100%)';
-        }
-
-        tooltipLayer.textContent = hoveredNode.layerText;
-        tooltipRoom.textContent = `${hoveredNode.wing}/${hoveredNode.room}`;
-        tooltipTitle.textContent = hoveredNode.label;
-        tooltipDesc.textContent = hoveredNode.description;
-        tooltipPotential.textContent = hoveredNode.potential.toFixed(3);
-        tooltipPotentialBar.style.width = `${Math.round(hoveredNode.potential * 100)}%`;
-        
-        const deg = computeDegree(nodes.indexOf(hoveredNode));
-        tooltipDegree.textContent = `Σ W_ik = ${deg.toFixed(1)} conductance`;
-
-        tooltip.classList.remove('hidden');
+      if (hoveredNode) {
+        updateTooltipContent(hoveredNode);
       } else if (tooltip) {
         tooltip.classList.add('hidden');
       }
@@ -1009,53 +1385,82 @@ import SectionKicker from './SectionKicker.astro';
       if (tooltip) tooltip.classList.add('hidden');
     });
 
-    // CLICKING A NODE: Focus, Fire Impulses & Boost Potential
-    canvas.addEventListener('click', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
+    const handleNodeActivation = (clicked: GraphNode) => {
+      selectedNode = clicked;
 
-      let clicked: NodeItem | null = null;
-      let clickedIdx = -1;
+      if (clicked.cluster === 'A' || clicked.cluster === 'B') {
+        let boostedCount = 0;
+        let maxW = 0;
+        coActivationEdges.forEach((edge, idx) => {
+          if (
+            edge.cluster === clicked.cluster &&
+            (edge.source === clicked.index || edge.target === clicked.index)
+          ) {
+            edge.weight = Math.min(W_MAX, edge.weight + 1.5);
+            maxW = Math.max(maxW, edge.weight);
+            boostedCount++;
+            spawnImpulse(idx, edge.target === clicked.index);
+          }
+        });
 
-      nodes.forEach((node, idx) => {
-        const dist = Math.hypot(mouseX - node.currentX, mouseY - node.currentY);
-        if (dist <= node.radius + 12) {
-          clicked = node;
-          clickedIdx = idx;
+        refreshSteadyState(prefersReducedMotion);
+        if (!prefersReducedMotion) {
+          isRelaxing = true;
+          relaxationAccumulator = 0;
         }
-      });
-
-      if (clicked && clickedIdx !== -1) {
-        selectedNode = clicked;
-        clicked.potential = Math.min(1.0, clicked.potential + 0.35);
-        triggerBurst(clickedIdx);
 
         if (telemetryMessage) {
-          telemetryMessage.textContent = `🎯 Focused drawer: "${clicked.label}" [${clicked.drawerId}]. Potential raised to V=${clicked.potential.toFixed(2)}. Firing synaptic signals.`;
+          telemetryMessage.textContent =
+            `Hebbian co-activation on ${clicked.label}: boosted ${boostedCount} cluster edge(s) (W ≤ ${maxW.toFixed(1)}), recomputed V* = ${clicked.steadyState.toFixed(3)} (decays via e⁻λt).`;
+        }
+      } else if (clicked.kind === 'hint') {
+        hintPulseAlpha = 1.0;
+        if (telemetryMessage) {
+          telemetryMessage.textContent =
+            'Turn-0 Partial Hint (L1 • WP5): epistemic cue "NOT exhaustive; always verify" surfaced to prevent premature tool-skipping.';
+        }
+      } else if (clicked.kind === 'setpoint') {
+        spawnClusterCascade(activeGoal);
+        if (telemetryMessage) {
+          telemetryMessage.textContent =
+            `Goal Setpoint (b): pinning active ${activeGoal === 'B' ? 'Goal B (Security Audit)' : 'Goal A (Deployment Freeze)'} seeds into Convergent PPR (α = 0.55).`;
         }
       } else {
-        triggerBurst();
+        if (telemetryMessage) {
+          telemetryMessage.textContent = `${clicked.label} (${clicked.subLabel}): ${clicked.description}`;
+        }
+      }
+
+      if (hoveredNode === clicked) {
+        updateTooltipContent(clicked);
+      }
+    };
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const clicked = findNodeAt(e.clientX - rect.left, e.clientY - rect.top, 12);
+      if (clicked) {
+        handleNodeActivation(clicked);
       }
     });
 
-    // Touch Support for Mobile / Tablets
-    canvas.addEventListener('touchstart', (e) => {
-      if (e.touches.length > 0) {
-        const rect = canvas.getBoundingClientRect();
-        const touchX = e.touches[0].clientX - rect.left;
-        const touchY = e.touches[0].clientY - rect.top;
-
-        nodes.forEach((node, idx) => {
-          const dist = Math.hypot(touchX - node.currentX, touchY - node.currentY);
-          if (dist <= node.radius + 16) {
-            hoveredNode = node;
-            selectedNode = node;
-            node.potential = Math.min(1.0, node.potential + 0.35);
-            triggerBurst(idx);
+    canvas.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length > 0) {
+          const rect = canvas.getBoundingClientRect();
+          const touched = findNodeAt(
+            e.touches[0].clientX - rect.left,
+            e.touches[0].clientY - rect.top,
+            16
+          );
+          if (touched) {
+            hoveredNode = touched;
+            handleNodeActivation(touched);
           }
-        });
-      }
-    }, { passive: true });
+        }
+      },
+      { passive: true }
+    );
   }
 </script>
