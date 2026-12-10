@@ -205,16 +205,16 @@ import SectionKicker from './SectionKicker.astro';
             </div>
             <div>
               <span class="text-[11px] font-mono uppercase tracking-wider text-amityYellow font-bold">
-                Autonomous Rhythm • Somatic Homeostasis
+                Autonomous Rhythm • Digital Interoception
               </span>
               <h3 class="text-base sm:text-lg font-bold text-pysideText">
-                Pulse Engine & Two-Beat Sleep
+                Pulse Engine &amp; Three-Beat Sleep
               </h3>
             </div>
           </div>
 
           <p class="font-reading text-sm sm:text-base text-pysideTextSecondary leading-relaxed">
-            A living mind shouldn't freeze when you close the window, or spin in runaway loops. Agents wake on scheduled pulses, pace their work with a somatic energy budget, and enter a silent Two-Beat Sleep Cycle to distil facts and reflect on relationships.
+            A living mind shouldn't freeze when you close the window, or spin in runaway loops. Agents wake on scheduled pulses, monitor fatigue, epistemic tension, and decay through Digital Interoception, and enter a silent Three-Beat Sleep Cycle to distil facts, reflect on relationships, and recombine distant insights.
           </p>
 
           <!-- Interactive 3-Mode Pulse Console -->
@@ -232,7 +232,7 @@ import SectionKicker from './SectionKicker.astro';
                 data-pulse-mode="sleep"
                 class="pulse-tab-btn px-3 py-1 rounded-lg bg-pysideBg border border-pysideBorder text-pysideTextMuted hover:text-pysideText text-xs"
               >
-                2. Two-Beat Sleep
+                2. Three-Beat Sleep
               </button>
               <button
                 type="button"
@@ -303,8 +303,8 @@ import SectionKicker from './SectionKicker.astro';
 
     </div>
 
-    <!-- BENTO ROW 2: 4 Compact Feature Cards (3 cols each on lg, 2x2 on md) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 font-ui">
+    <!-- BENTO ROW 2: 6 Compact Feature Cards (2x3 on lg, 3x2 on md) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 font-ui">
       
       <!-- Card C: Portable Soul Archives (.oaa) -->
       <div class="pyside-card rounded-3xl p-6 border border-pysideBorder flex flex-col justify-between">
@@ -314,11 +314,43 @@ import SectionKicker from './SectionKicker.astro';
             <h3 class="text-sm sm:text-base font-bold text-pysideText">Portable .oaa Snapshots</h3>
           </div>
           <p class="font-reading text-xs sm:text-sm text-pysideTextSecondary leading-relaxed">
-            Export an agent's complete identity, memory graph, Sanctuary mirrors, and flagged project folders into a single <code class="text-amityYellow font-mono">.oaa</code> file you own forever.
+            Export an agent's complete identity, memory graph, Sanctuary mirrors, private Engrams, and flagged project folders into a single <code class="text-amityYellow font-mono">.oaa</code> file you own forever.
           </p>
         </div>
         <div class="mt-4 pt-2.5 border-t border-pysideBorder/60 text-[10px] font-mono text-amityYellow">
-          soul_jar + morpho_graph + chroma
+          soul_jar + morpho_graph + engrams
+        </div>
+      </div>
+
+      <!-- Card C2: 3-Tier Sovereign Engrams -->
+      <div class="pyside-card rounded-3xl p-6 border border-pysideBorder flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="text-xl">🧩</span>
+            <h3 class="text-sm sm:text-base font-bold text-pysideText">3-Tier Sovereign Engrams</h3>
+          </div>
+          <p class="font-reading text-xs sm:text-sm text-pysideTextSecondary leading-relaxed">
+            Every model worker, tool, voice engine, preset, and Mind Organ loads as a capability-scoped Engram—manageable locally, shareable via <code class="text-amityYellow font-mono">.oap</code> packages, and forkable per agent.
+          </p>
+        </div>
+        <div class="mt-4 pt-2.5 border-t border-pysideBorder/60 text-[10px] font-mono text-amityYellow">
+          Tier 0 Core · Tier 1 Shared · Tier 2 Private
+        </div>
+      </div>
+
+      <!-- Card C3: Reflective Deliberation -->
+      <div class="pyside-card rounded-3xl p-6 border border-pysideBorder flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-2.5">
+            <span class="text-xl">⚖️</span>
+            <h3 class="text-sm sm:text-base font-bold text-pysideText">Reflective Deliberation</h3>
+          </div>
+          <p class="font-reading text-xs sm:text-sm text-pysideTextSecondary leading-relaxed">
+            Living Aporetic Inquiries, falsifier-grounded Shadow Mirror audits, and cross-substrate Internal Councils let agents challenge their own assumptions before acting.
+          </p>
+        </div>
+        <div class="mt-4 pt-2.5 border-t border-pysideBorder/60 text-[10px] font-mono text-amityYellow">
+          Inquiries · Shadow Audits · Council
         </div>
       </div>
 
@@ -607,10 +639,10 @@ import SectionKicker from './SectionKicker.astro';
       tools: ['Trajectory_get_bearings()', 'imap_sweep_unread()', 'generate_morning_agenda()']
     },
     sleep: {
-      phase: '[PHASE]: 23:30 Two-Beat Sleep Consolidation',
-      cost: 'Memory Consolidation Routine',
-      monologue: '"Consolidating day interactions into morphological weight graphs. Beat 1: Verified facts committed. Beat 2: Subjective synthesis updated in Layer 2 Sanctuary mirrors."',
-      tools: ['hebbian_conductance_decay(0.002)', 'theory_of_mind_mirror_update()', 'export_snapshot(".oaa")']
+      phase: '[PHASE]: 23:30 Three-Beat Sleep Consolidation',
+      cost: 'Autonomous Quiet-Hours Sync',
+      monologue: '"Consolidating day interactions. Beat 1: Verified facts committed. Beat 2: Subjective synthesis updated in Layer 2 Sanctuary mirrors. Beat 3: Remote-bridge recombination surfaces a waking intuition."',
+      tools: ['beat_1_factual()', 'beat_2_empathy_cone()', 'beat_3_remote_recombination()']
     },
     hook: {
       phase: '[PHASE]: External Webhook Injected (POST /pulse)',

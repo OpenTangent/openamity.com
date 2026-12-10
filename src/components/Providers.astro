@@ -6,42 +6,42 @@ const providers = [
   {
     id: 'gemini',
     name: 'Google Gemini',
-    featuredModel: 'Gemini 3.8 Flash',
-    badge: 'Speed & Voice',
+    featuredModel: 'Gemini 4 Neon',
+    badge: 'Balanced & Voice',
     badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
     logo: '/images/logos/google-gemini-icon.png',
-    summary: 'Sub-second throughput ideal for live voice dialogue, multimodal perception, and rapid desktop tool loops.',
-    pills: ['330 tok/s', 'Multimodal', 'Gemini TTS']
+    summary: 'Frontier 62 Intelligence Index with native text, image, audio, and video perception plus expressive Gemini TTS—a balanced all-rounder for daily dialogue and tool loops.',
+    pills: ['62 Intelligence Index', 'Multimodal', 'Gemini TTS']
   },
   {
     id: 'claude',
     name: 'Anthropic Claude',
-    featuredModel: 'Claude 5.5 (Opus & Fable)',
+    featuredModel: 'Claude Fable 5.2 & Opus 5.5',
     badge: 'Deep Reasoning',
     badgeColor: 'text-amber-300 bg-amber-500/10 border-amber-500/30',
     logo: '/images/logos/claude-ai-icon.png',
-    summary: 'Deep editorial nuance, multi-step architectural reasoning, and reflective Theory of Mind synthesis.',
-    pills: ['58 Intelligence Index', 'Long-Horizon', 'Extended Thinking']
+    summary: 'Top-ranked Intelligence Index (65) for nuanced editorial judgement, multi-step architectural reasoning, and reflective Theory of Mind synthesis.',
+    pills: ['65 Intelligence Index', 'Long-Horizon', 'Extended Thinking']
   },
   {
     id: 'gpt',
     name: 'OpenAI GPT',
-    featuredModel: 'GPT-6 Astra & Luna',
-    badge: 'Balanced & Frugal',
+    featuredModel: 'GPT-6.2 (Astra & Sol)',
+    badge: 'Frontier & Frugal',
     badgeColor: 'text-sky-300 bg-sky-500/10 border-sky-500/30',
     logo: '/images/logos/chatgpt-icon.png',
-    summary: 'Pair GPT-6 Astra for strategic problem-solving with ultra-low-cost GPT-6 Luna for background autonomy pulses.',
-    pills: ['$0.07 / task (Luna)', '53 Index (Astra)', 'Tool Fluency']
+    summary: 'Pair flagship GPT-6.2 Astra (62 Index) for complex planning with fast, frugal GPT-6.2 Sol ($1.01/task, 10.6 min) for everyday autonomy pulses.',
+    pills: ['62 Index (Astra)', '$1.01 / task (Sol)', '10.6 min / task']
   },
   {
     id: 'deepseek',
     name: 'DeepSeek',
     featuredModel: 'DeepSeek V4.1 Flash',
-    badge: 'Open Weights',
+    badge: 'Cost & Open Weights',
     badgeColor: 'text-indigo-300 bg-indigo-500/10 border-indigo-500/30',
     logo: '/images/logos/deepseek-logo-icon.png',
-    summary: 'High-velocity open-weights reasoning (234 tok/s) at a fraction of proprietary cloud cost.',
-    pills: ['234 tok/s', '$0.27 / task', 'Open Weights']
+    summary: 'Lowest cost per task ($0.60) on the frontier leaderboard with crisp 217 tok/s open-weights reasoning (10.7 min/task) under an MIT licence.',
+    pills: ['$0.60 / task', '217 tok/s', 'Open Weights']
   },
   {
     id: 'openrouter',
@@ -51,27 +51,27 @@ const providers = [
     badgeColor: 'text-purple-300 bg-purple-500/10 border-purple-500/30',
     logo: '/images/logos/openrouter-icon.svg',
     fullWidth: true,
-    summary: 'Access 500+ frontier, open-weights, and domain models through a single API key, or route high-cognition turns to a flagship model while delegating background sweeps to lightweight engines.',
-    pills: ['500+ Models', '1 API Key', 'Hot-Swap Mid-Session']
+    summary: 'Access 500+ frontier, open-weights, and high-speed models—including speed leader Amazon Ergo (6.8 min/task, 343 tok/s)—through a single API key, or route high-cognition turns to a flagship model while delegating background sweeps to lightweight engines.',
+    pills: ['500+ Models', 'Amazon Ergo (343 tok/s)', 'Hot-Swap Mid-Session']
   }
 ];
 
 const leaderboards = [
   {
-    title: 'Output Speed',
-    metricBadge: 'Tokens / Sec',
+    title: 'Speed (Time per Task)',
+    metricBadge: 'Min / Task',
     filename: '/images/graphs/AA-SpeedLeaders.png',
-    alt: 'Artificial Analysis Speed Leaderboard showing Gemini 3.8 Flash at 330 tokens per second',
-    champion: 'Gemini 3.8 Flash (330 tok/s)',
+    alt: 'Artificial Analysis Time per Task Leaderboard showing Amazon Ergo leading at 6.8 minutes per task and 343 tokens per second',
+    champion: 'Amazon Ergo (6.8 min · 343 tok/s)',
     tagColor: 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10',
-    description: 'Sub-second conversational cadence for fluid voice dialogue and interactive shell loops.',
+    description: 'Fastest end-to-end task completion (6.8 min) and 343 tok/s throughput for snappy dialogue and rapid desktop tool loops.',
   },
   {
     title: 'Intelligence Index',
     metricBadge: 'Reasoning Score',
     filename: '/images/graphs/AA-IntelligenceLeaders.png',
-    alt: 'Artificial Analysis Intelligence Index showing Claude Opus 5.5 at 58 points',
-    champion: 'Claude Opus 5.5 (58 Index)',
+    alt: 'Artificial Analysis Intelligence Index showing Claude Fable 5.2 leading at 65 points, followed by GPT-6.2 Astra and Gemini 4 Neon at 62',
+    champion: 'Claude Fable 5.2 (65 Index)',
     tagColor: 'text-amber-300 border-amber-500/30 bg-amber-500/10',
     description: 'Frontier reasoning depth for nuanced social, ethical, or architectural decisions without vendor lock-in.',
   },
@@ -79,10 +79,10 @@ const leaderboards = [
     title: 'Cost Efficiency',
     metricBadge: 'USD / Task',
     filename: '/images/graphs/AA-CostLeaders.png',
-    alt: 'Artificial Analysis Cost per Task showing GPT-6 Luna at $0.07',
-    champion: 'GPT-6 Luna ($0.07 / task)',
+    alt: 'Artificial Analysis Cost per Task Leaderboard showing DeepSeek V4.1 Flash leading at $0.60 per task, followed by GPT-6.2 Sol at $1.01',
+    champion: 'DeepSeek V4.1 Flash ($0.60 / task)',
     tagColor: 'text-sky-300 border-sky-500/30 bg-sky-500/10',
-    description: 'Sustainable background autonomy for running scheduled Pulse reflections at minimal token cost.',
+    description: 'Sustainable background autonomy for running scheduled Pulse reflections and sweeps at minimal token cost.',
   }
 ];
 ---
